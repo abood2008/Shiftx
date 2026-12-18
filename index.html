@@ -127,38 +127,87 @@
     }
 
     .shiftx-logo {
+      position: relative;
       display: inline-flex;
       align-items: center;
       line-height: 1;
-      --sx-word: #0f172a;
-      --sx-arc: #0284c7;
-      --sx-arc-end: #38bdf8;
-    }
-    html.dark .shiftx-logo {
-      --sx-word: #f8fafc;
-      --sx-arc: #38bdf8;
-      --sx-arc-end: #bae6fd;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      overflow: hidden;
+      padding: 2px 4px 2px 0;
+      border-radius: 6px;
     }
     .shiftx-logo-word {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 800;
-      letter-spacing: 0.20em;
-      color: var(--sx-word);
-      margin-right: 1px;
+      letter-spacing: 0.06em;
+      color: #0f172a;
+      margin-right: 0;
       text-transform: uppercase;
+      transition: color 0.25s ease;
+    }
+    .shiftx-logo-word {
+      text-shadow: 0 0 8px rgba(2, 132, 199, 0.22);
+    }
+    html.dark .shiftx-logo-word {
+      color: #f8fafc;
+      text-shadow: 0 0 8px rgba(56, 189, 248, 0.65), 0 0 18px rgba(14, 165, 233, 0.42);
+      animation: sxTextGlow 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes sxTextGlow {
+      0%   { text-shadow: 0 0 6px rgba(56, 189, 248, 0.45), 0 0 14px rgba(14, 165, 233, 0.28); }
+      100% { text-shadow: 0 0 12px rgba(125, 211, 252, 0.90), 0 0 26px rgba(56, 189, 248, 0.62); }
     }
     .shiftx-x-svg {
-      height: 22px;
+      height: 26px;
       width: auto;
       display: block;
+      margin-left: -4px;
       overflow: visible;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
+    }
+    .shiftx-x-svg.dark-only { display: none; }
+    .shiftx-x-svg.light-only {
+      display: block;
+      filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.35));
+    }
+    html.dark .shiftx-x-svg.dark-only {
+      display: block;
+      filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.85)) drop-shadow(0 0 16px rgba(14, 165, 233, 0.55));
+      animation: sxSvgGlow 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes sxSvgGlow {
+      0%   { filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.55)) drop-shadow(0 0 12px rgba(14, 165, 233, 0.35)); }
+      100% { filter: drop-shadow(0 0 10px rgba(125, 211, 252, 0.98)) drop-shadow(0 0 22px rgba(56, 189, 248, 0.72)); }
+    }
+    html.dark .shiftx-x-svg.light-only { display: none; }
+    /* Interactive tap gleam sweep */
+    .shiftx-logo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(186, 230, 253, 0.85) 50%, transparent 80%);
+      transform: translateX(-130%);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .shiftx-logo.glint::after {
+      animation: sxSweep 0.68s ease-out forwards;
+    }
+    .shiftx-logo.glint .shiftx-x-svg {
+      transform: translateX(2px) scale(1.06);
+    }
+    @keyframes sxSweep {
+      0% { transform: translateX(-130%); opacity: 0.85; }
+      100% { transform: translateX(130%); opacity: 0; }
     }
     .brand-dot.shiftx-dot {
       background: #0284c7;
     }
     html.dark .brand-dot.shiftx-dot {
-      background: #38bdf8;
-      box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+      background: #7dd3fc;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.95), 0 0 18px rgba(14, 165, 233, 0.65);
     }
 
     .header-title {
@@ -1454,7 +1503,7 @@
       <div class="header-top">
         <div class="brand">
           <span class="brand-dot shiftx-dot"></span>
-          <h1 id="header-title" class="header-title"><span class="shiftx-logo" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg" viewBox="0 0 58 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxArcGrad" x1="0" y1="36" x2="56" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" style="stop-color:var(--sx-word)"/><stop offset="48%" style="stop-color:var(--sx-arc)"/><stop offset="100%" style="stop-color:var(--sx-arc-end)"/></linearGradient><mask id="sxLegCut"><rect width="58" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 26 11, 56 3 C 28 14, 15 26, 9 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="7,7 16,7 39,35 29,35" style="fill:var(--sx-word);" mask="url(#sxLegCut)"/><path d="M 1 35 C 12 22, 27 11, 56 3 C 29 14, 17 24, 10 35 Z" fill="url(#sxArcGrad)"/></svg></span></h1>
+          <h1 id="header-title" class="header-title"><span class="shiftx-logo" id="shiftx-brand-tap" role="button" tabindex="0" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg light-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxLightArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f172a"/><stop offset="45%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient><mask id="sxCutL"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#0f172a" mask="url(#sxCutL)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxLightArc)"/></svg><svg class="shiftx-x-svg dark-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxDarkArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8fafc"/><stop offset="42%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient><mask id="sxCutD"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#f8fafc" mask="url(#sxCutD)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxDarkArc)"/></svg></span></h1>
         </div>
         <div class="header-actions">
           <button id="theme-toggle-top" type="button" aria-label="Toggle theme" class="icon-btn tap"></button>
@@ -2534,7 +2583,7 @@
       document.getElementById('header-ticker').classList.toggle('hidden', tab !== 'inventory');
       document.getElementById('btn-add-top').classList.toggle('hidden', tab !== 'inventory');
       const hdrEl = document.getElementById('header-title');
-      if (tab === 'inventory') { hdrEl.innerHTML = '<span class="shiftx-logo" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg" viewBox="0 0 58 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxArcGrad" x1="0" y1="36" x2="56" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" style="stop-color:var(--sx-word)"/><stop offset="48%" style="stop-color:var(--sx-arc)"/><stop offset="100%" style="stop-color:var(--sx-arc-end)"/></linearGradient><mask id="sxLegCut"><rect width="58" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 26 11, 56 3 C 28 14, 15 26, 9 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="7,7 16,7 39,35 29,35" style="fill:var(--sx-word);" mask="url(#sxLegCut)"/><path d="M 1 35 C 12 22, 27 11, 56 3 C 29 14, 17 24, 10 35 Z" fill="url(#sxArcGrad)"/></svg></span>'; }
+      if (tab === 'inventory') { hdrEl.innerHTML = '<span class="shiftx-logo" id="shiftx-brand-tap" role="button" tabindex="0" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg light-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxLightArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f172a"/><stop offset="45%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient><mask id="sxCutL"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#0f172a" mask="url(#sxCutL)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxLightArc)"/></svg><svg class="shiftx-x-svg dark-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxDarkArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8fafc"/><stop offset="42%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient><mask id="sxCutD"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#f8fafc" mask="url(#sxCutD)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxDarkArc)"/></svg></span>'; }
       else { hdrEl.textContent = ({ totals: 'Totals', data: 'Data' })[tab] || 'ShiftX'; }
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       if (tab === 'totals') renderTotals();
@@ -3269,6 +3318,17 @@
     }
 
     // Events
+    
+    // Interactive tap gleam on ShiftX logo
+    document.getElementById('header-title').addEventListener('click', () => {
+      const el = document.getElementById('shiftx-brand-tap');
+      if (!el) return;
+      el.classList.remove('glint');
+      void el.offsetWidth;
+      el.classList.add('glint');
+      if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+    });
+
     document.getElementById('btn-add-top').addEventListener('click', openAddModal);
     document.getElementById('modal-cancel').addEventListener('click', closeModal);
     document.getElementById('modal-backdrop').addEventListener('click', closeModal);
