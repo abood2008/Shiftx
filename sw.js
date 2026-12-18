@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shiftx-v3';
+const CACHE_NAME = 'shiftx-v4';
 const ZXING_URL = 'https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js';
 const ASSETS = [
   './',

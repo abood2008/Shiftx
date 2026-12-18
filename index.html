@@ -126,6 +126,41 @@
       flex-shrink: 0;
     }
 
+    .shiftx-logo {
+      display: inline-flex;
+      align-items: center;
+      line-height: 1;
+      --sx-word: #0f172a;
+      --sx-arc: #0284c7;
+      --sx-arc-end: #38bdf8;
+    }
+    html.dark .shiftx-logo {
+      --sx-word: #f8fafc;
+      --sx-arc: #38bdf8;
+      --sx-arc-end: #bae6fd;
+    }
+    .shiftx-logo-word {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.20em;
+      color: var(--sx-word);
+      margin-right: 1px;
+      text-transform: uppercase;
+    }
+    .shiftx-x-svg {
+      height: 22px;
+      width: auto;
+      display: block;
+      overflow: visible;
+    }
+    .brand-dot.shiftx-dot {
+      background: #0284c7;
+    }
+    html.dark .brand-dot.shiftx-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+    }
+
     .header-title {
       margin: 0;
       font-size: 20px;
@@ -1418,8 +1453,8 @@
     <header class="header">
       <div class="header-top">
         <div class="brand">
-          <span class="brand-dot"></span>
-          <h1 id="header-title" class="header-title">Shiftx</h1>
+          <span class="brand-dot shiftx-dot"></span>
+          <h1 id="header-title" class="header-title"><span class="shiftx-logo" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg" viewBox="0 0 58 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxArcGrad" x1="0" y1="36" x2="56" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" style="stop-color:var(--sx-word)"/><stop offset="48%" style="stop-color:var(--sx-arc)"/><stop offset="100%" style="stop-color:var(--sx-arc-end)"/></linearGradient><mask id="sxLegCut"><rect width="58" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 26 11, 56 3 C 28 14, 15 26, 9 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="7,7 16,7 39,35 29,35" style="fill:var(--sx-word);" mask="url(#sxLegCut)"/><path d="M 1 35 C 12 22, 27 11, 56 3 C 29 14, 17 24, 10 35 Z" fill="url(#sxArcGrad)"/></svg></span></h1>
         </div>
         <div class="header-actions">
           <button id="theme-toggle-top" type="button" aria-label="Toggle theme" class="icon-btn tap"></button>
@@ -2498,7 +2533,9 @@
       document.getElementById('tab-data').classList.toggle('hidden', tab !== 'data');
       document.getElementById('header-ticker').classList.toggle('hidden', tab !== 'inventory');
       document.getElementById('btn-add-top').classList.toggle('hidden', tab !== 'inventory');
-      document.getElementById('header-title').textContent = ({ inventory: 'Shiftx', totals: 'Totals', data: 'Data' })[tab] || 'Shiftx';
+      const hdrEl = document.getElementById('header-title');
+      if (tab === 'inventory') { hdrEl.innerHTML = '<span class="shiftx-logo" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg" viewBox="0 0 58 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxArcGrad" x1="0" y1="36" x2="56" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" style="stop-color:var(--sx-word)"/><stop offset="48%" style="stop-color:var(--sx-arc)"/><stop offset="100%" style="stop-color:var(--sx-arc-end)"/></linearGradient><mask id="sxLegCut"><rect width="58" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 26 11, 56 3 C 28 14, 15 26, 9 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="7,7 16,7 39,35 29,35" style="fill:var(--sx-word);" mask="url(#sxLegCut)"/><path d="M 1 35 C 12 22, 27 11, 56 3 C 29 14, 17 24, 10 35 Z" fill="url(#sxArcGrad)"/></svg></span>'; }
+      else { hdrEl.textContent = ({ totals: 'Totals', data: 'Data' })[tab] || 'ShiftX'; }
       document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       if (tab === 'totals') renderTotals();
       window.scrollTo({ top: 0, behavior: 'instant' });
