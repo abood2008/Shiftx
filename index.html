@@ -1534,7 +1534,641 @@
       0%   { top: 10%; opacity: 0.75; }
       100% { top: 88%; opacity: 0.95; }
     }
+
+    /* Days in Stock aging pill + Checklist pills */
+    .days-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .days-badge.fresh { background: var(--green-bg); color: var(--green); }
+    .days-badge.warn  { background: var(--amber-bg); color: var(--amber); }
+    .days-badge.old   { background: var(--red-bg);   color: var(--red); }
+    .days-badge.sold  { background: var(--fill);     color: var(--text-secondary); }
+    .title-pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--accent-bg);
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .chk-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .chk-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--fill);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .chk-pill.on {
+      background: var(--green-bg);
+      border-color: rgba(48, 209, 88, 0.45);
+      color: var(--green);
+    }
+    .chk-pill input { display: none; }
+    .edit-extra-box {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .edit-extra-box .input {
+      background: var(--card);
+    }
+
+    /* Expense Presets */
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0 4px;
+      scrollbar-width: none;
+    }
+    .preset-row::-webkit-scrollbar { display: none; }
+    .preset-chip {
+      flex-shrink: 0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    /* Recall Check Card */
+    .recall-box {
+      background: var(--fill);
+      border-radius: 12px;
+      padding: 10px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .recall-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .recall-result {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.35;
+    }
+    .recall-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-size: 12.5px;
+      margin-top: 5px;
+    }
+    .recall-comp { font-weight: 700; color: var(--amber); margin: 0 0 2px; }
+    /* Undo Toast */
+    .toast.has-undo {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+    }
+    .toast-undo-btn {
+      background: var(--accent);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    /* PIN Lock Screen Overlay */
+    .pin-lock-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      gap: 18px;
+    }
+    .pin-lock-overlay.hidden { display: none; }
+    .pin-dots { display: flex; gap: 14px; margin: 4px 0; }
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid var(--text-tertiary);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
+    .pin-dot.err { background: var(--red); border-color: var(--red); }
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 72px);
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .pin-key {
+      width: 72px; height: 72px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); font-size: 24px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .pin-key.ghost { background: transparent; border: none; font-size: 15px; font-weight: 600; color: var(--text-secondary); }
+    .pin-user-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 10px; background: var(--fill); font-size: 13.5px;
+    }
+    .act-item {
+      padding: 8px 12px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px;
+    }
+    .tab-badge-dot {
+      position: absolute; top: 4px; right: calc(50% - 14px);
+      width: 7px; height: 7px; border-radius: 50%; background: var(--red);
+    }
+  
+    .fancy-preset-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 12px;
+      height: 44px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.045);
+      transition: border-color .15s ease, box-shadow .15s ease, transform .1s ease;
+    }
+    html.dark .fancy-preset-wrap {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.12);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+    }
+    .fancy-preset-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.16);
+    }
+    .fancy-preset-icon {
+      width: 26px; height: 26px; border-radius: 8px;
+      background: var(--accent-soft, rgba(0,122,255,0.12));
+      color: var(--accent);
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-right: 10px;
+    }
+    .fancy-preset-select {
+      -webkit-appearance: none;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      width: 100%;
+      height: 100%;
+      padding-right: 26px;
+      cursor: pointer;
+      outline: none;
+    }
+    .fancy-preset-chevron {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+  
+    /* === Elevated Brand Header & Fancy 2x2 KPI Cards === */
+    .header {
+      padding: 14px 16px 14px !important;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .header-top {
+      min-height: 44px;
+      padding: 2px 0 10px !important;
+    }
+    html.dark .header {
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.42);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .header-title {
+      font-size: 23px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.025em !important;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.07);
+    }
+    html.dark .header-title {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+    }
+    .shine-logo {
+      transform: scale(1.12);
+      transform-origin: left center;
+      filter: drop-shadow(0 2px 6px rgba(180, 130, 40, 0.22));
+    }
+    html.dark .shine-logo {
+      filter: drop-shadow(0 2px 10px rgba(235, 195, 105, 0.35));
+    }
+    .shiftx-logo {
+      transform: scale(1.1);
+      transform-origin: left center;
+      filter: drop-shadow(0 2px 6px rgba(14, 165, 233, 0.18));
+    }
+    html.dark .shiftx-logo {
+      filter: drop-shadow(0 2px 12px rgba(56, 189, 248, 0.38));
+    }
+    .brand-dot {
+      width: 10px !important;
+      height: 10px !important;
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+    }
+    .kpi-ticker {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 10px !important;
+      background: transparent !important;
+      padding: 6px 0 2px !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .kpi-ticker.hidden { display: none !important; }
+    .kt-cell {
+      background: #FFFFFF;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      border-radius: 16px;
+      padding: 12px 14px !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.045);
+      text-align: left !important;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    html.dark .kt-cell {
+      background: linear-gradient(180deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.04) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+    }
+    .kt-label {
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.055em !important;
+      text-transform: uppercase;
+      color: var(--text-tertiary) !important;
+      line-height: 1.15;
+    }
+    .kt-val {
+      font-size: 20px !important;
+      font-weight: 800 !important;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    #btn-toggle-ticker svg { width: 17px; height: 17px; }
+
+  
+    /* === Unclip Brand Logo, Lighter Font & Slimmer Narrower 2x2 KPI Cards === */
+    .brand { min-width: 0; overflow: visible !important; flex: 1 1 auto; }
+    .header-title {
+      font-size: 20px !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.02em !important;
+      overflow: visible !important;
+      text-overflow: clip !important;
+      white-space: nowrap !important;
+    }
+    .shine-logo {
+      transform: none !important;
+      gap: 6px !important;
+      font-size: 16px !important;
+    }
+    .shine-logo-word {
+      font-weight: 700 !important;
+      letter-spacing: 0.13em !important;
+    }
+    .shine-logo-sub {
+      font-weight: 600 !important;
+      font-size: 11px !important;
+      letter-spacing: 0.1em !important;
+    }
+    .shine-star-svg {
+      width: 22px !important;
+      height: 22px !important;
+      flex-shrink: 0 !important;
+    }
+    .shiftx-logo {
+      transform: none !important;
+      gap: 4px !important;
+    }
+    .header-actions {
+      flex-shrink: 0 !important;
+      gap: 6px !important;
+    }
+    .kpi-ticker {
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 !important;
+      gap: 8px !important;
+      padding: 4px 0 2px !important;
+    }
+    .kt-cell {
+      padding: 8px 12px !important;
+      border-radius: 13px !important;
+      gap: 2px !important;
+    }
+    .kt-label {
+      font-size: 10px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.05em !important;
+    }
+    .kt-val {
+      font-size: 16.5px !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.015em !important;
+    }
+
+  
+    /* === Full Edge-to-Edge 2x2 KPI Cards on Totals Tab === */
+    #tab-totals .kpi-ticker {
+      max-width: none !important;
+      width: 100% !important;
+      margin: 0 0 2px !important;
+      padding: 0 !important;
+      gap: 10px !important;
+    }
+    #tab-totals .kt-cell {
+      padding: 11px 14px !important;
+      border-radius: 14px !important;
+      gap: 3px !important;
+    }
+    .header-top { padding-bottom: 0 !important; }
+
+  
+    /* === Guarantee Full-Width 2x2 KPI Cards on Totals Tab === */
+    #header-ticker,
+    #tab-totals #header-ticker,
+    #tab-totals .kpi-ticker {
+      display: grid !important;
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      gap: 10px !important;
+      box-sizing: border-box !important;
+    }
+    #header-ticker.hidden,
+    #tab-totals #header-ticker.hidden {
+      display: none !important;
+    }
+    #header-ticker .kt-cell,
+    #tab-totals .kt-cell {
+      width: 100% !important;
+      min-width: 0 !important;
+      box-sizing: border-box !important;
+      padding: 11px 14px !important;
+      border-radius: 13px !important;
+    }
+
+  
+    /* === Export Share / Download Action Sheet === */
+    .exp-sheet-bg {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(0, 0, 0, 0.38);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+      padding: 16px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+    }
+    .exp-sheet-bg.hidden { display: none !important; }
+    .exp-sheet-box {
+      width: 100%; max-width: 420px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .exp-sheet-card {
+      background: var(--card, #fff);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+    }
+    html.dark .exp-sheet-card {
+      background: #1C1C1E;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .exp-sheet-head {
+      padding: 13px 16px;
+      text-align: center;
+      border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+    }
+    .exp-sheet-head p { margin: 0; }
+    .exp-sheet-btn {
+      width: 100%; border: 0; background: transparent;
+      padding: 15px 16px;
+      font-family: inherit; font-size: 16.5px; font-weight: 600;
+      color: var(--accent, #007AFF);
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      border-bottom: 1px solid var(--border, rgba(0,0,0,0.08));
+    }
+    .exp-sheet-btn:last-child { border-bottom: 0; }
+    .exp-sheet-cancel {
+      width: 100%; border: 0;
+      background: var(--card, #fff);
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-family: inherit; font-size: 16.5px; font-weight: 700;
+      color: var(--accent, #007AFF);
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    }
+    html.dark .exp-sheet-cancel { background: #2C2C2E; }
+
+  
+    /* === Luxury Typography, Brand Accent & Refined Depth (SX) === */
+    :root {
+      --bg: #F2F6F9 !important;
+      --accent: #0284C7 !important;
+      --accent-soft: rgba(2, 132, 199, 0.11) !important;
+      --border: rgba(15, 23, 42, 0.075) !important;
+      --shadow-soft: 0 2px 12px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.055), 0 1px 3px rgba(15, 23, 42, 0.03);
+    }
+    html.dark {
+      --bg: #080E16 !important;
+      --accent: #38BDF8 !important;
+      --accent-soft: rgba(56, 189, 248, 0.16) !important;
+      --border: rgba(255, 255, 255, 0.09) !important;
+      --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.34);
+      --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.42);
+    }
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif !important;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background: var(--bg) !important;
+    }
+    h1, h2, h3, .header-title, .group-title, .modal-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif !important;
+      letter-spacing: -0.02em;
+    }
+    .tabular {
+      font-family: 'Inter', -apple-system, sans-serif !important;
+      font-variant-numeric: tabular-nums;
+    }
+    .brand-dot {
+      background: #0EA5E9 !important;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.11) !important;
+    }
+    .btn-add, .btn-small-add {
+      background: linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%) !important;
+      color: #FFFFFF !important;
+      border: 0 !important;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.11) !important;
+    }
+    #btn-oem-warranty {
+      background: rgba(2, 132, 199, 0.11) !important;
+      color: var(--accent) !important;
+      box-shadow: none !important;
+    }
+    .header {
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+    }
+    html.dark .header {
+      background: rgba(18, 18, 22, 0.82) !important;
+      backdrop-filter: blur(22px) saturate(160%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(160%) !important;
+    }
+    .tabbar {
+      background: rgba(255, 255, 255, 0.86) !important;
+      backdrop-filter: blur(22px) saturate(180%) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+      border-top: 1px solid var(--border) !important;
+      box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.04);
+    }
+    html.dark .tabbar {
+      background: rgba(18, 18, 22, 0.86) !important;
+      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.4);
+    }
+    .card, .ledger-card, .vehicle-card, .v-card {
+      border: 1px solid var(--border) !important;
+      border-radius: 15px !important;
+      box-shadow: var(--shadow-soft) !important;
+      transition: transform .12s ease, box-shadow .18s ease !important;
+    }
+    .card:active, .vehicle-card:active, .v-card:active {
+      transform: scale(0.992);
+    }
+    .vehicle-card, .v-card {
+      position: relative;
+      overflow: hidden;
+      border-left: 3px solid #0284C7 !important;
+    }
+    .vc-name, .row-title {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+      letter-spacing: -0.015em;
+    }
+    .kt-cell {
+      border: 1px solid var(--border) !important;
+      box-shadow: var(--shadow-soft) !important;
+      border-radius: 14px !important;
+    }
+    .kt-label {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.06em !important;
+    }
+    .kt-val {
+      font-weight: 600 !important;
+      letter-spacing: -0.02em !important;
+    }
+    .status-seg {
+      background: rgba(15, 23, 42, 0.05) !important;
+      border: 1px solid var(--border);
+      border-radius: 12px !important;
+      padding: 3px !important;
+    }
+    html.dark .status-seg {
+      background: rgba(255, 255, 255, 0.06) !important;
+    }
+    .status-seg-btn.active {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+      font-weight: 600 !important;
+      border-radius: 9px !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08) !important;
+    }
+    .badge {
+      font-weight: 600 !important;
+      letter-spacing: 0.01em;
+      border-radius: 7px !important;
+    }
+    .badge-stock {
+      background: rgba(217, 119, 6, 0.12) !important;
+      color: #B45309 !important;
+    }
+    html.dark .badge-stock {
+      background: rgba(245, 158, 11, 0.18) !important;
+      color: #FCD34D !important;
+    }
+    .badge-sold {
+      background: rgba(16, 185, 129, 0.14) !important;
+      color: #047857 !important;
+    }
+    html.dark .badge-sold {
+      background: rgba(16, 185, 129, 0.22) !important;
+      color: #6EE7B7 !important;
+    }
+    .input, .fancy-preset-wrap {
+      border-radius: 12px !important;
+      border-color: var(--border) !important;
+    }
+    .sheet, .modal-card {
+      border-radius: 22px 22px 0 0 !important;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.16) !important;
+    }
+
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="app-shell">
@@ -1546,6 +2180,7 @@
           <h1 id="header-title" class="header-title"><span class="shiftx-logo" id="shiftx-brand-tap" role="button" tabindex="0" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg light-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxLightArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f172a"/><stop offset="45%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient><mask id="sxCutL"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#0f172a" mask="url(#sxCutL)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxLightArc)"/></svg><svg class="shiftx-x-svg dark-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxDarkArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8fafc"/><stop offset="42%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient><mask id="sxCutD"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#f8fafc" mask="url(#sxCutD)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxDarkArc)"/></svg></span></h1>
         </div>
         <div class="header-actions">
+          <button id="btn-toggle-ticker" type="button" aria-label="Hide or show summary bar" title="Hide / Show Totals" class="icon-btn tap"><svg id="icon-eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg><svg id="icon-eye-off" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></button>
           <button id="theme-toggle-top" type="button" aria-label="Toggle theme" class="icon-btn tap"></button>
           <button id="btn-add-top" type="button" class="btn-add tap">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -1554,24 +2189,7 @@
         </div>
       </div>
 
-      <div id="header-ticker" class="kpi-ticker">
-        <div class="kt-cell">
-          <span class="kt-label">Invested</span>
-          <span id="kpi-invested" class="kt-val tabular">$0</span>
-        </div>
-        <div class="kt-cell">
-          <span class="kt-label">Sell</span>
-          <span id="kpi-sell" class="kt-val tabular">$0</span>
-        </div>
-        <div class="kt-cell">
-          <span class="kt-label">Profit</span>
-          <span id="kpi-profit" class="kt-val tabular">$0</span>
-        </div>
-        <div class="kt-cell" style="text-align:right;">
-          <span class="kt-label">ROI</span>
-          <span id="kpi-roi" class="kt-val tabular">0%</span>
-        </div>
-      </div>
+
     </header>
 
     <main class="main">
@@ -1656,6 +2274,24 @@
 
       <!-- TAB 2: TOTALS -->
       <section id="tab-totals" class="section hidden">
+      <div id="header-ticker" class="kpi-ticker">
+        <div class="kt-cell">
+          <span class="kt-label">Invested</span>
+          <span id="kpi-invested" class="kt-val tabular">$0</span>
+        </div>
+        <div class="kt-cell">
+          <span class="kt-label">Sell</span>
+          <span id="kpi-sell" class="kt-val tabular">$0</span>
+        </div>
+        <div class="kt-cell">
+          <span class="kt-label">Profit</span>
+          <span id="kpi-profit" class="kt-val tabular">$0</span>
+        </div>
+        <div class="kt-cell" style="text-align:right;">
+          <span class="kt-label">ROI</span>
+          <span id="kpi-roi" class="kt-val tabular">0%</span>
+        </div>
+      </div>
         <div class="status-seg" id="totals-period-seg" role="tablist" aria-label="Totals period">
           <button type="button" data-tperiod="all" class="status-seg-btn active">All Time</button>
           <button type="button" data-tperiod="monthly" class="status-seg-btn">Monthly</button>
@@ -1714,7 +2350,84 @@
           </div>
         </div>
 
+        <div class="card" style="padding:12px 13px;display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+              <div class="row-icon" style="background:var(--accent-bg);color:var(--accent);">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+              </div>
+              <div style="min-width:0;">
+                <h2 style="margin:0;font-size:15.5px;font-weight:600;">Shared Cloud Sync</h2>
+                <p id="sync-sub-status" class="row-sub">Offline-first · auto-uploads when online</p>
+              </div>
+            </div>
+            <span id="sync-status-chip" class="status-chip pending">Local Only</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <p id="sync-last-line" style="margin:0;font-size:13px;color:var(--text-secondary);"></p>
+              <button id="btn-sync-toggle-cfg" type="button" class="link-btn tap" style="font-size:13px;font-weight:600;flex-shrink:0;">Settings</button>
+            </div>
+            <div id="sync-cfg-drawer" class="hidden" style="flex-direction:column;gap:6px;padding-top:6px;border-top:1px solid var(--border);">
+              <input id="sync-url-input" type="url" inputmode="url" placeholder="Google Apps Script Web App URL..." class="input" style="font-size:13.5px;padding:9px 11px;" />
+              <div style="display:flex;gap:6px;">
+                <input id="sync-pin-input" type="password" inputmode="numeric" placeholder="Optional PIN" class="input" style="width:128px;flex-shrink:0;font-size:13.5px;padding:9px 11px;" />
+                <button id="btn-sync-save" type="button" class="btn-add tap" style="flex:1;justify-content:center;height:38px;border-radius:10px;font-size:14px;">Save</button>
+              </div>
+              <div style="display:flex;gap:6px;">
+                <button id="btn-sync-now" type="button" class="input tap" style="flex:1;text-align:center;font-weight:600;color:var(--accent);font-size:13.5px;padding:8px;">Sync Now</button>
+                <button id="btn-sync-copy-script" type="button" class="input tap" style="flex:1;text-align:center;font-weight:600;font-size:13.5px;padding:8px;">Copy Script</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+
+        <div class="card" style="padding:12px 13px;display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:9px;">
+              <div class="row-icon" style="background:var(--amber-bg);color:var(--amber);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </div>
+              <div>
+                <h2 style="margin:0;font-size:15.5px;font-weight:600;">PIN &amp; Team Users</h2>
+                <p id="pin-active-user-sub" class="row-sub">No PIN lock set</p>
+              </div>
+            </div>
+            <button id="btn-lock-now" type="button" class="link-btn tap hidden" style="font-size:13px;font-weight:700;">Lock</button>
+          </div>
+          <div id="pin-users-list" style="display:flex;flex-direction:column;gap:5px;"></div>
+          <div style="display:flex;gap:6px;">
+            <input id="pin-new-name" type="text" placeholder="Person name" class="input" style="flex:1;font-size:13.5px;padding:8px 10px;" />
+            <input id="pin-new-code" type="tel" inputmode="numeric" maxlength="4" placeholder="PIN (optional)" class="input tabular" style="width:112px;flex-shrink:0;font-size:13.5px;padding:8px 10px;" />
+            <button id="btn-add-pin-user" type="button" class="btn-small-add tap" style="height:38px;padding:0 12px;">Add</button>
+          </div>
+          <p id="pin-last-link" style="margin:0;font-size:12px;color:var(--text-secondary);word-break:break-all;" class="hidden"></p>
+        </div>
+
         <div class="card" style="overflow:hidden;">
+          <div class="list-head" style="display:flex;align-items:center;justify-content:space-between;">
+            <h2>Activity Notifications</h2>
+            <button id="btn-clear-activity" type="button" class="link-btn tap" style="font-size:12.5px;font-weight:600;">Clear</button>
+          </div>
+          <div id="activity-log-list"><p style="margin:0;padding:12px;font-size:13px;color:var(--text-tertiary);text-align:center;">No recent changes yet.</p></div>
+        </div>
+
+        <div class="card" style="overflow:hidden;">
+          <button id="btn-export-xlsx" type="button" class="list-row tap">
+            <div class="row-left">
+              <span class="row-icon" style="background:var(--green-bg);color:var(--green);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              </span>
+              <div>
+                <p class="row-title">Export Excel (.xlsx)</p>
+                <p class="row-sub">Full sheet with sold date, split &amp; title status</p>
+              </div>
+            </div>
+            <span style="color:var(--text-tertiary);">›</span>
+          </button>
+
           <button id="btn-export-csv" type="button" class="list-row tap">
             <div class="row-left">
               <span class="row-icon" style="background:var(--green-bg);color:var(--green);">
@@ -1734,12 +2447,12 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
               </span>
               <div>
-                <p class="row-title">Import CSV</p>
+                <p class="row-title">Import Excel / CSV</p>
                 <p class="row-sub">Restore or load spreadsheet rows</p>
               </div>
             </div>
             <span style="color:var(--text-tertiary);">›</span>
-            <input id="csv-import-input" type="file" accept=".csv,text/csv" class="hidden" />
+            <input id="csv-import-input" type="file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" class="hidden" />
           </label>
 
           <button id="btn-copy-tsv" type="button" class="list-row tap">
@@ -1792,7 +2505,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
           <span>Totals</span>
         </button>
-        <button type="button" data-tab="data" class="tab-btn tap">
+        <button type="button" data-tab="data" class="tab-btn tap" style="position:relative;"><span id="data-tab-dot" class="tab-badge-dot hidden"></span>
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
           <span>Data</span>
         </button>
@@ -1868,6 +2581,38 @@
           </div>
         </div>
 
+        <div id="modal-bought-from-wrap">
+          <label for="field-bought-from" class="field-label">Bought From</label>
+          <div class="fancy-preset-wrap">
+            <span class="fancy-preset-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </span>
+            <select id="field-bought-from" class="fancy-preset-select" aria-label="Bought From">
+              <option value="">Select source (optional)…</option>
+              <optgroup label="Auctions">
+                <option value="Manheim">Manheim</option>
+                <option value="ADESA">ADESA</option>
+                <option value="OVE">OVE</option>
+                <option value="IAA">IAA</option>
+                <option value="Copart">Copart</option>
+                <option value="OpenLane">OpenLane</option>
+                <option value="ACV Auctions">ACV Auctions</option>
+                <option value="SmartAuction">SmartAuction</option>
+                <option value="Edge Pipeline">Edge Pipeline</option>
+              </optgroup>
+              <optgroup label="Direct &amp; Retail">
+                <option value="Carvana">Carvana</option>
+                <option value="CarMax">CarMax</option>
+                <option value="Dealer Trade">Dealer Trade</option>
+                <option value="Private Party">Private Party</option>
+                <option value="Other">Other / Custom</option>
+              </optgroup>
+            </select>
+            <svg class="fancy-preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <input id="field-bought-from-other" type="text" placeholder="Enter auction or dealer name…" class="input hidden" style="margin-top:8px;" />
+        </div>
+
         <div id="modal-costs-box" class="costs-box">
           <div class="costs-head">
             <div>
@@ -1879,16 +2624,95 @@
             </div>
             <button id="btn-add-cost-item" type="button" class="btn-small-add tap">+ Cost</button>
           </div>
+          <div class="fancy-preset-wrap">
+            <span class="fancy-preset-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+            </span>
+            <select id="expense-preset-select" class="fancy-preset-select" aria-label="Quick add expense category">
+              <option value="">Quick add expense…</option>
+              <optgroup label="Transport &amp; Prep">
+                <option value="Tow">Tow</option>
+                <option value="Transportation">Transportation</option>
+                <option value="Detail">Detail</option>
+                <option value="Inspection">Inspection</option>
+              </optgroup>
+              <optgroup label="Service &amp; Repairs">
+                <option value="Oil Change">Oil Change</option>
+                <option value="Tires">Tires</option>
+                <option value="Engine / Repair">Engine / Repair</option>
+                <option value="Body / Paint">Body / Paint</option>
+                <option value="Parts">Parts</option>
+              </optgroup>
+              <optgroup label="Fees &amp; Paperwork">
+                <option value="Auction Fee">Auction Fee</option>
+                <option value="Title / Tag">Title / Tag</option>
+                <option value="Other">Other / Custom</option>
+              </optgroup>
+            </select>
+            <svg class="fancy-preset-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
           <div id="cost-items-list" class="costs-list"></div>
           <p id="cost-items-empty" style="margin:0;font-size:13.5px;text-align:center;color:var(--text-tertiary);padding:3px 0;">Tap + Cost to log repairs, payment method, or check #.</p>
+        </div>
+
+        <div id="modal-edit-extras" class="edit-extra-box hidden">
+          <div>
+            <label for="field-sold-date" class="field-label">Sold Date</label>
+            <input id="field-sold-date" type="date" class="input" style="width:100%;max-width:100%;box-sizing:border-box;" />
+          </div>
+          <div class="grid-2" style="align-items:end;">
+            <div>
+              <label for="field-split-pct" class="field-label">Partner Split (%)</label>
+              <input id="field-split-pct" type="number" step="1" min="0" max="100" inputmode="numeric" placeholder="0 (Solo)" class="input tabular" />
+            </div>
+            <div>
+              <span class="field-label">Title</span>
+              <label class="chk-pill tap" id="chk-wrap-title" style="height:40px;font-size:14px;"><input id="chk-title" type="checkbox" /><span>Title</span></label>
+            </div>
+          </div>
         </div>
 
         <div id="modal-profit-box" class="profit-box">
           <div>
             <p style="margin:0;font-size:13.5px;font-weight:500;color:var(--text-secondary);">Profit</p>
-            <p style="margin:0;font-size:12px;color:var(--text-tertiary);">Sell − Price − Cost</p>
+            <p id="modal-split-preview" style="margin:0;font-size:12px;color:var(--text-tertiary);">Sell − Price − Cost</p>
           </div>
           <p id="modal-profit-preview" style="margin:0;font-size:19.5px;font-weight:700;" class="tabular">$0.00</p>
+        </div>
+
+        <div id="modal-recall-box" class="recall-box hidden">
+          <div class="recall-head">
+            <div>
+              <p style="margin:0;font-size:14px;font-weight:600;">Safety Recalls</p>
+              <p id="modal-recall-sub" style="margin:1px 0 0;font-size:12px;color:var(--text-secondary);">Free NHTSA check</p>
+            </div>
+            <button id="btn-check-recalls" type="button" class="btn-small-add tap" style="white-space:nowrap;flex-shrink:0;height:34px;padding:0 14px;">Check Recalls</button>
+          </div>
+          <div id="modal-recall-result" class="recall-result hidden"></div>
+        </div>
+
+        <div id="modal-warranty-box" class="recall-box hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <div style="min-width:0;">
+              <p style="margin:0;font-size:14.5px;font-weight:700;">Warranty &amp; Special Coverage</p>
+              <p id="modal-warranty-sub" style="margin:1px 0 0;font-size:12px;color:var(--text-secondary);">Check OEM portal or estimate factory term</p>
+            </div>
+            <button id="btn-check-warranty" type="button" class="btn-small-add tap" style="white-space:nowrap;flex-shrink:0;height:34px;padding:0 12px;">Estimate</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <button id="btn-oem-warranty" type="button" class="btn-small-add tap" style="flex:1;height:36px;background:var(--accent-soft,rgba(0,122,255,0.12));color:var(--accent);font-weight:700;border-radius:10px;">Check Manufacturer (Copy VIN)</button>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;">
+            <select id="field-warranty-status" class="input" style="font-size:13.5px;padding:8px 10px;">
+              <option value="">None / Unknown</option>
+              <option value="Factory">Factory Warranty</option>
+              <option value="Extended">Extended Warranty</option>
+              <option value="Eligible">Eligible / Quote</option>
+              <option value="Expired">Expired</option>
+            </select>
+            <input id="field-warranty-exp" type="text" placeholder="Exp (date or miles)" class="input" style="font-size:13.5px;padding:8px 10px;" />
+          </div>
+          <input id="field-warranty-provider" type="text" placeholder="Provider / plan (e.g. CarShield, OEM CPO)" class="input" style="font-size:13.5px;padding:8px 10px;" />
         </div>
 
         <button id="modal-delete" type="button" class="btn-danger tap hidden">Delete Vehicle</button>
@@ -1961,6 +2785,32 @@
 
   <div id="toast" class="toast"></div>
 
+  <!-- Optional PIN Lock Screen -->
+  <div id="pin-lock-overlay" class="pin-lock-overlay hidden" role="dialog" aria-modal="true" aria-label="Enter PIN">
+    <div style="text-align:center;">
+      <p style="margin:0;font-size:20px;font-weight:700;">Enter 4-Digit PIN</p>
+      <p id="pin-lock-msg" style="margin:4px 0 0;font-size:14px;color:var(--text-secondary);">Sign in to track who updates vehicles</p>
+    </div>
+    <div class="pin-dots" id="pin-dots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad">
+      <button type="button" class="pin-key tap" data-pdigit="1">1</button>
+      <button type="button" class="pin-key tap" data-pdigit="2">2</button>
+      <button type="button" class="pin-key tap" data-pdigit="3">3</button>
+      <button type="button" class="pin-key tap" data-pdigit="4">4</button>
+      <button type="button" class="pin-key tap" data-pdigit="5">5</button>
+      <button type="button" class="pin-key tap" data-pdigit="6">6</button>
+      <button type="button" class="pin-key tap" data-pdigit="7">7</button>
+      <button type="button" class="pin-key tap" data-pdigit="8">8</button>
+      <button type="button" class="pin-key tap" data-pdigit="9">9</button>
+      <button type="button" class="pin-key ghost" disabled></button>
+      <button type="button" class="pin-key tap" data-pdigit="0">0</button>
+      <button type="button" class="pin-key ghost tap" id="pin-key-del">Delete</button>
+    </div>
+  </div>
+
+
   <script>
     const STORAGE_KEY = 'shiftx_vehicles_v1';
     const THEME_KEY = 'shiftx_theme_v1';
@@ -1997,18 +2847,36 @@
     let confirmCallback = null;
     let toastTimer = null;
 
+    function isMetaRecord(v) {
+      if (!v) return true;
+      const id = String(v.id || '');
+      const name = String(v.vehicle || '');
+      if (v._meta || id.startsWith('__USER__') || id === '__ACTIVITY__' || id.startsWith('__')) return true;
+      if (name.startsWith('[Team User]') || name === '[Activity Log]') return true;
+      return false;
+    }
     function loadVehicles() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return DEFAULT_VEHICLES.map(v => ({ ...v, costs: [] }));
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed)) return DEFAULT_VEHICLES.map(v => ({ ...v, costs: [] }));
-        return parsed.map(sanitizeVehicle);
+        const cleaned = parsed.filter(v => !isMetaRecord(v)).map(sanitizeVehicle);
+        if (cleaned.length !== parsed.length) {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned)); } catch (e) {}
+        }
+        return cleaned;
       } catch (e) {
         return DEFAULT_VEHICLES.map(v => ({ ...v, costs: [] }));
       }
     }
-    function saveVehicles() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.vehicles)); } catch (e) {} }
+    function saveVehicles(skipSync) {
+      const nowIso = new Date().toISOString();
+      state.vehicles = state.vehicles.filter(v => !isMetaRecord(v));
+      state.vehicles.forEach(v => { if (v && !v.updatedAt) v.updatedAt = nowIso; });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.vehicles)); } catch (e) {}
+      if (!skipSync && typeof markSyncPending === 'function') { markSyncPending(true); scheduleSync(200); }
+    }
     function loadTheme() { try { return localStorage.getItem(THEME_KEY) === 'dark'; } catch (e) { return false; } }
     function saveTheme(dark) { try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (e) {} }
     function loadGroupBy() {
@@ -2066,7 +2934,25 @@
         price: parseMoney(v.price),
         cost: totalCost,
         costs: rawCosts,
-        sell: parseMoney(v.sell)
+        sell: parseMoney(v.sell),
+        boughtFrom: String(v.boughtFrom || '').trim(),
+        updatedAt: v.updatedAt ? String(v.updatedAt) : '',
+        soldDate: String(v.soldDate || ''),
+        buyerName: String(v.buyerName || ''),
+        buyerPhone: String(v.buyerPhone || ''),
+        partnerSplit: Math.min(100, Math.max(0, parseMoney(v.partnerSplit))),
+        chkTitle: !!v.chkTitle,
+        chkInspection: !!v.chkInspection,
+        chkDetail: !!v.chkDetail,
+        chkListed: !!v.chkListed,
+        recallInfo: v.recallInfo || null,
+        warranty: v.warranty && typeof v.warranty === 'object' ? {
+          status: String(v.warranty.status || ''),
+          provider: String(v.warranty.provider || ''),
+          exp: String(v.warranty.exp || '')
+        } : null,
+        lastEditedBy: String(v.lastEditedBy || ''),
+        lastAction: String(v.lastAction || '')
       };
     }
 
@@ -2216,7 +3102,7 @@
       const monthSel = document.getElementById('filter-month');
       const makeSel = document.getElementById('filter-make');
 
-      const months = [...new Set(state.vehicles.map(v => getMonthKey(v.date)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+      const months = [...new Set(state.vehicles.map(v => getMonthKey(getTotalsDate(v))).filter(Boolean))].sort((a, b) => b.localeCompare(a));
       if (state.monthFilter !== 'all' && !months.includes(state.monthFilter)) state.monthFilter = 'all';
       monthSel.innerHTML = '<option value="all">All Months</option>' +
         months.map(m => `<option value="${escapeHtml(m)}">${escapeHtml(formatMonthLabel(m))}</option>`).join('');
@@ -2303,6 +3189,8 @@
               <p class="mr-name">${escapeHtml(v.vehicle)}</p>
               <div class="mr-sub-row">
                 <span class="mr-date tabular">${escapeHtml(formatShortDate(v.date))}</span>
+                ${buildDaysBadge(v)}
+                ${buildTitlePill(v)}
                 ${vinChip}
               </div>
             </div>
@@ -2332,6 +3220,8 @@
               <div class="li-vin-row">
                 ${getStockNumber(v.vin) ? `<span class="stk-badge mono">Stock# ${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
+                ${buildDaysBadge(v)}
+                ${buildTitlePill(v)}
                 <span class="li-vin mono">${v.vin ? escapeHtml(v.vin) : 'No VIN'}</span>
                 ${copyBtn}
               </div>
@@ -2357,7 +3247,9 @@
           <div class="vc-top">
             <div style="min-width:0;flex:1;">
               <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                <span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>
+                ${state.filter === 'all' ? `<span class="badge ${isSold ? 'badge-sold' : 'badge-stock'}">${isSold ? '✓ Sold' : 'In Stock'}</span>` : ''}
+                ${buildDaysBadge(v)}
+                ${buildTitlePill(v)}
                 ${getStockNumber(v.vin) ? `<span class="stk-badge mono">Stock# ${escapeHtml(getStockNumber(v.vin))}</span>` : ''}
                 <span class="mr-date tabular">${escapeHtml(formatFullDate(v.date))}</span>
               </div>
@@ -2450,16 +3342,17 @@
           const gt = computeTotals(g.items);
           const pc = gt.profit > 0 ? 'var(--green)' : gt.profit < 0 ? 'var(--red)' : 'var(--text-secondary)';
           const collapsed = Boolean(state.collapsedGroups[g.key]);
+          const hideStatusHeader = (state.groupBy === 'status' && state.filter !== 'all');
           return `
             <div class="group-block ${collapsed ? 'collapsed' : ''}">
-              <button type="button" class="group-header-btn tap" data-toggle-group="${escapeHtml(g.key)}">
+              ${hideStatusHeader ? '' : `<button type="button" class="group-header-btn tap" data-toggle-group="${escapeHtml(g.key)}">
                 <div class="group-title-wrap">
                   ${CHEVRON_SVG}
                   <h2 class="group-title ${g.isSoldGroup ? 'sold-title' : ''}">${escapeHtml(g.title)}</h2>
                   <span class="group-count tabular">(${g.items.length})</span>
                 </div>
                 <span class="group-subtotal tabular" style="color:${pc};">${formatCompactUSD(gt.profit)}</span>
-              </button>
+              </button>`}
               <div class="group-body">${renderGroupBody(g.items)}</div>
             </div>`;
         }).join('');
@@ -2508,19 +3401,19 @@
 
     function getTotalsFilteredVehicles() {
       if (state.totalsPeriod === 'monthly') {
-        const months = [...new Set(state.vehicles.map(v => getMonthKey(v.date)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+        const months = [...new Set(state.vehicles.map(v => getMonthKey(getTotalsDate(v))).filter(Boolean))].sort((a, b) => b.localeCompare(a));
         if (!months.includes(state.totalsValue)) state.totalsValue = months[0] || '';
         return {
-          items: state.totalsValue ? state.vehicles.filter(v => getMonthKey(v.date) === state.totalsValue) : [],
+          items: state.totalsValue ? state.vehicles.filter(v => getMonthKey(getTotalsDate(v)) === state.totalsValue) : [],
           options: months.map(m => ({ value: m, label: formatMonthLabel(m) })),
           title: state.totalsValue ? formatMonthLabel(state.totalsValue) + ' Totals' : 'Monthly Totals'
         };
       }
       if (state.totalsPeriod === 'yearly') {
-        const years = [...new Set(state.vehicles.map(v => getYearKey(v.date)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+        const years = [...new Set(state.vehicles.map(v => getYearKey(getTotalsDate(v))).filter(Boolean))].sort((a, b) => b.localeCompare(a));
         if (!years.includes(state.totalsValue)) state.totalsValue = years[0] || '';
         return {
-          items: state.totalsValue ? state.vehicles.filter(v => getYearKey(v.date) === state.totalsValue) : [],
+          items: state.totalsValue ? state.vehicles.filter(v => getYearKey(getTotalsDate(v)) === state.totalsValue) : [],
           options: years.map(y => ({ value: y, label: y })),
           title: state.totalsValue ? state.totalsValue + ' Totals' : 'Yearly Totals'
         };
@@ -2620,7 +3513,9 @@
       document.getElementById('tab-inventory').classList.toggle('hidden', tab !== 'inventory');
       document.getElementById('tab-totals').classList.toggle('hidden', tab !== 'totals');
       document.getElementById('tab-data').classList.toggle('hidden', tab !== 'data');
-      document.getElementById('header-ticker').classList.toggle('hidden', tab !== 'inventory');
+      const _eyeBtn = document.getElementById('btn-toggle-ticker');
+      if (_eyeBtn) _eyeBtn.classList.toggle('hidden', tab !== 'totals');
+      if (tab === 'totals' && typeof applyTickerVisibility === 'function') applyTickerVisibility();
       document.getElementById('btn-add-top').classList.toggle('hidden', tab !== 'inventory');
       const hdrEl = document.getElementById('header-title');
       if (tab === 'inventory') { hdrEl.innerHTML = '<span class="shiftx-logo" id="shiftx-brand-tap" role="button" tabindex="0" aria-label="ShiftX"><span class="shiftx-logo-word">SHIFT</span><svg class="shiftx-x-svg light-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxLightArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#0f172a"/><stop offset="45%" stop-color="#0284c7"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient><mask id="sxCutL"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#0f172a" mask="url(#sxCutL)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxLightArc)"/></svg><svg class="shiftx-x-svg dark-only" viewBox="0 0 60 40" fill="none" aria-hidden="true"><defs><linearGradient id="sxDarkArc" x1="2" y1="36" x2="58" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#f8fafc"/><stop offset="42%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/></linearGradient><mask id="sxCutD"><rect width="60" height="40" fill="#fff"/><path d="M 3 38 C 12 24, 27 11, 58 2 C 29 14, 15 26, 10 38 Z" fill="#000" stroke="#000" stroke-width="2.6" stroke-linejoin="round"/></mask></defs><polygon points="6,6 15,6 38,35 28,35" fill="#f8fafc" mask="url(#sxCutD)"/><path d="M 1 35 C 12 22, 28 11, 58 2 C 30 14, 17 24, 10 35 Z" fill="url(#sxDarkArc)"/></svg></span>'; }
@@ -2666,6 +3561,26 @@
         listEl.classList.add('cost-ledger');
         listEl.innerHTML = modalCosts.map((item, idx) => {
           const isOpen = expandedCostIdx === idx;
+          const EXP_CATS = ['', 'Tow', 'Transportation', 'Detail', 'Oil Change', 'Tires', 'Inspection', 'Engine / Repair', 'Body / Paint', 'Auction Fee', 'Parts', 'Title / Tag', 'Other'];
+          const rawLbl = String(item.label || '');
+          let curCat = item.category || '';
+          let curDesc = rawLbl;
+          if (!curCat && rawLbl) {
+            const matched = EXP_CATS.find(c => c && (rawLbl === c || rawLbl.startsWith(c + ' · ')));
+            if (matched) {
+              curCat = matched;
+              curDesc = rawLbl === matched ? '' : rawLbl.slice(matched.length + 3);
+            }
+          } else if (curCat && rawLbl.startsWith(curCat + ' · ')) {
+            curDesc = rawLbl.slice(curCat.length + 3);
+          } else if (curCat && rawLbl === curCat) {
+            curDesc = '';
+          }
+          item.category = curCat;
+          item.customDesc = curDesc;
+          const catOpts = EXP_CATS.map(c =>
+            `<option value="${escapeHtml(c)}" ${curCat === c ? 'selected' : ''}>${c || 'Choose category…'}</option>`
+          ).join('');
           const opts = PAYMENT_METHODS.map(m =>
             `<option value="${escapeHtml(m)}" ${item.paymentMethod === m ? 'selected' : ''}>${m || 'None'}</option>`
           ).join('');
@@ -2694,13 +3609,17 @@
               <div class="cost-edit-drawer">
                 <div class="cost-drawer-grid">
                   <div>
-                    <label class="cost-micro-label">Description</label>
-                    <input type="text" data-cost-field="label" data-cost-idx="${idx}" value="${escapeHtml(item.label)}" placeholder="Tires, Engine, Transport" class="input" />
+                    <label class="cost-micro-label">Expense Category</label>
+                    <select data-cost-field="category" data-cost-idx="${idx}" class="select">${catOpts}</select>
                   </div>
                   <div>
                     <label class="cost-micro-label">Amount ($)</label>
                     <input type="number" step="0.01" min="0" inputmode="decimal" data-cost-field="amount" data-cost-idx="${idx}" value="${item.amount ? item.amount : ''}" placeholder="0.00" class="input tabular" style="text-align:right;" />
                   </div>
+                </div>
+                <div>
+                  <label class="cost-micro-label">Custom Description / Notes (Optional)</label>
+                  <input type="text" data-cost-field="label" data-cost-idx="${idx}" value="${escapeHtml(item.customDesc)}" placeholder="e.g. Josh, Front brakes, Midas..." class="input" />
                 </div>
                 <div class="grid-2">
                   <div>
@@ -2740,16 +3659,36 @@
             const idx = parseInt(e.target.dataset.costIdx, 10);
             if (!modalCosts[idx]) return;
             const f = e.target.dataset.costField;
-            modalCosts[idx][f] = f === 'amount' ? parseMoney(e.target.value) : e.target.value;
-            if (f === 'label') {
+            if (f === 'amount') {
+              modalCosts[idx].amount = parseMoney(e.target.value);
+            } else if (f === 'label') {
+              modalCosts[idx].customDesc = e.target.value;
+              const c = modalCosts[idx].category || '';
+              const d = e.target.value.trim();
+              modalCosts[idx].label = c && d ? (c + ' · ' + d) : (c || d);
               const tEl = listEl.querySelector(`[data-sum-title="${idx}"]`);
               if (tEl) tEl.textContent = modalCosts[idx].label || 'Untitled expense';
+            } else {
+              modalCosts[idx][f] = e.target.value;
             }
             if (f === 'amount') {
               const aEl = listEl.querySelector(`[data-sum-amt="${idx}"]`);
               if (aEl) aEl.textContent = formatUSD(modalCosts[idx].amount);
             }
             updateModalProfitPreview();
+          });
+        });
+
+        listEl.querySelectorAll('select[data-cost-field="category"]').forEach(sel => {
+          sel.addEventListener('change', e => {
+            const idx = parseInt(e.target.dataset.costIdx, 10);
+            if (!modalCosts[idx]) return;
+            const c = e.target.value;
+            modalCosts[idx].category = c;
+            const d = String(modalCosts[idx].customDesc || '').trim();
+            modalCosts[idx].label = c && d ? (c + ' · ' + d) : (c || d);
+            const tEl = listEl.querySelector(`[data-sum-title="${idx}"]`);
+            if (tEl) tEl.textContent = modalCosts[idx].label || 'Untitled expense';
           });
         });
 
@@ -2765,9 +3704,15 @@
         listEl.querySelectorAll('[data-remove-cost]').forEach(b => {
           b.addEventListener('click', e => {
             const idx = parseInt(e.currentTarget.dataset.removeCost, 10);
-            modalCosts.splice(idx, 1);
+            const removedCost = modalCosts.splice(idx, 1)[0];
             expandedCostIdx = -1;
             renderModalCosts();
+            if (removedCost && typeof showUndoToast === 'function') {
+              showUndoToast('Removed expense', () => {
+                modalCosts.splice(Math.min(idx, modalCosts.length), 0, removedCost);
+                renderModalCosts();
+              });
+            }
           });
         });
       }
@@ -2780,10 +3725,60 @@
       const sell = parseMoney(document.getElementById('field-sell').value);
       const profit = sell - price - cost;
       document.getElementById('modal-costs-total').textContent = formatUSD(cost);
+      const splitPct = Math.min(100, Math.max(0, parseMoney((document.getElementById('field-split-pct') || {}).value)));
+      const subEl = document.getElementById('modal-split-preview');
+      if (subEl) {
+        if (splitPct > 0) {
+          const share = profit * (1 - splitPct / 100);
+          subEl.textContent = `Your share (${100 - splitPct}%): ${formatUSD(share)}`;
+        } else {
+          subEl.textContent = 'Sell − Price − Cost';
+        }
+      }
       const el = document.getElementById('modal-profit-preview');
       el.textContent = formatUSD(profit);
       el.style.color = profit > 0 ? 'var(--green)' : profit < 0 ? 'var(--red)' : 'var(--text)';
     }
+
+
+    // Bought From dropdown helper
+    const BOUGHT_FROM_PRESETS = ['Manheim', 'ADESA', 'OVE', 'IAA', 'Copart', 'OpenLane', 'ACV Auctions', 'SmartAuction', 'Edge Pipeline', 'Carvana', 'CarMax', 'Dealer Trade', 'Private Party'];
+    function setBoughtFromField(val) {
+      const sel = document.getElementById('field-bought-from');
+      const oth = document.getElementById('field-bought-from-other');
+      if (!sel || !oth) return;
+      const v = String(val || '').trim();
+      if (!v) {
+        sel.value = '';
+        oth.value = '';
+        oth.classList.add('hidden');
+      } else if (BOUGHT_FROM_PRESETS.some(p => p.toLowerCase() === v.toLowerCase())) {
+        sel.value = BOUGHT_FROM_PRESETS.find(p => p.toLowerCase() === v.toLowerCase());
+        oth.value = '';
+        oth.classList.add('hidden');
+      } else {
+        sel.value = 'Other';
+        oth.value = v;
+        oth.classList.remove('hidden');
+      }
+    }
+    function getBoughtFromValue() {
+      const sel = document.getElementById('field-bought-from');
+      const oth = document.getElementById('field-bought-from-other');
+      if (!sel) return '';
+      if (sel.value === 'Other') return (oth ? oth.value.trim() : '') || 'Other';
+      return sel.value || '';
+    }
+    (function(){
+      const sel = document.getElementById('field-bought-from');
+      const oth = document.getElementById('field-bought-from-other');
+      if (sel && oth) {
+        sel.addEventListener('change', () => {
+          if (sel.value === 'Other') { oth.classList.remove('hidden'); oth.focus(); }
+          else { oth.classList.add('hidden'); oth.value = ''; }
+        });
+      }
+    })();
 
     function openAddModal() {
       document.getElementById('modal-title').textContent = 'Add Vehicle';
@@ -2794,6 +3789,7 @@
       setYmmFields('', '', '');
       document.getElementById('field-price').value = '';
       document.getElementById('field-sell').value = '0';
+      if (typeof setBoughtFromField === 'function') setBoughtFromField('');
       modalCosts = [];
       document.getElementById('modal-delete').classList.add('hidden');
       document.getElementById('btn-scan-vin').classList.remove('hidden');
@@ -2802,6 +3798,13 @@
       document.getElementById('modal-sell-wrap').classList.add('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '1fr';
       document.getElementById('modal-costs-box').classList.add('hidden');
+      document.getElementById('modal-edit-extras').classList.add('hidden');
+      document.getElementById('field-sold-date').value = '';
+      document.getElementById('field-split-pct').value = '';
+      document.getElementById('chk-title').checked = false;
+      syncChecklistPillUI();
+      document.getElementById('modal-recall-box').classList.add('hidden');
+      const wbA = document.getElementById('modal-warranty-box'); if (wbA) wbA.classList.add('hidden');
       document.getElementById('modal-profit-box').classList.add('hidden');
       updateVinCounter();
       setDecodeStatus('');
@@ -2821,6 +3824,7 @@
       setYmmFields(parts.year, parts.make, parts.model);
       document.getElementById('field-price').value = v.price.toFixed(2);
       document.getElementById('field-sell').value = v.sell.toFixed(2);
+      if (typeof setBoughtFromField === 'function') setBoughtFromField(v.boughtFrom || '');
       modalCosts = (Array.isArray(v.costs) ? v.costs : []).map(c => ({ ...c }));
       expandedCostIdx = -1;
       document.getElementById('modal-delete').classList.remove('hidden');
@@ -2830,6 +3834,34 @@
       document.getElementById('modal-sell-wrap').classList.remove('hidden');
       document.getElementById('modal-price-grid').style.gridTemplateColumns = '';
       document.getElementById('modal-costs-box').classList.remove('hidden');
+      document.getElementById('modal-edit-extras').classList.remove('hidden');
+      document.getElementById('field-sold-date').value = v.soldDate || '';
+      document.getElementById('field-split-pct').value = v.partnerSplit > 0 ? String(v.partnerSplit) : '';
+      document.getElementById('chk-title').checked = !!v.chkTitle;
+      syncChecklistPillUI();
+      document.getElementById('modal-recall-box').classList.remove('hidden');
+      const wbE = document.getElementById('modal-warranty-box');
+      if (wbE) {
+        wbE.classList.remove('hidden');
+        const w = v.warranty || {};
+        const ws = document.getElementById('field-warranty-status');
+        const wp = document.getElementById('field-warranty-provider');
+        const we = document.getElementById('field-warranty-exp');
+        const wsub = document.getElementById('modal-warranty-sub');
+        if (ws) ws.value = w.status || '';
+        if (wp) wp.value = w.provider || '';
+        if (we) we.value = w.exp || '';
+        if (wsub) wsub.textContent = w.status ? (w.status + (w.exp ? ' · Exp ' + w.exp : '')) : 'Track coverage & estimate factory term';
+      }
+      renderRecallResult(v.recallInfo || null);
+      const leEl = document.getElementById('modal-last-edited');
+      if (leEl) {
+        if (v.lastEditedBy) {
+          let ts = ''; try { ts = v.updatedAt ? ' · ' + new Date(v.updatedAt).toLocaleString([], { month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) : ''; } catch(e){}
+          leEl.textContent = 'Last updated by ' + v.lastEditedBy + ts;
+          leEl.classList.remove('hidden');
+        } else { leEl.classList.add('hidden'); }
+      }
       document.getElementById('modal-profit-box').classList.remove('hidden');
       updateVinCounter();
       setDecodeStatus('');
@@ -2852,7 +3884,20 @@
         price: document.getElementById('field-price').value,
         cost: cleanedCosts.reduce((s, c) => s + c.amount, 0),
         costs: cleanedCosts,
-        sell: document.getElementById('field-sell').value
+        sell: document.getElementById('field-sell').value,
+        boughtFrom: (typeof getBoughtFromValue === 'function') ? getBoughtFromValue() : '',
+        soldDate: document.getElementById('field-sold-date').value.trim(),
+        partnerSplit: document.getElementById('field-split-pct').value,
+        chkTitle: document.getElementById('chk-title').checked,
+        recallInfo: (id && state.vehicles.find(x => x.id === id) ? state.vehicles.find(x => x.id === id).recallInfo : null),
+        warranty: {
+          status: (document.getElementById('field-warranty-status') || {}).value || '',
+          provider: ((document.getElementById('field-warranty-provider') || {}).value || '').trim(),
+          exp: ((document.getElementById('field-warranty-exp') || {}).value || '').trim()
+        },
+        lastEditedBy: (typeof getActiveUserName === 'function' && getActiveUserName()) ? getActiveUserName() : ((typeof loadPinUsers === 'function' && loadPinUsers()[0]) ? loadPinUsers()[0].name : 'Main Device'),
+        lastAction: (id ? 'Updated ' : 'Added ') + name,
+        updatedAt: new Date().toISOString()
       });
       if (id) {
         const idx = state.vehicles.findIndex(v => v.id === id);
@@ -2862,6 +3907,9 @@
         state.vehicles.unshift(entry);
         showToast('Added');
       }
+      const editedId = document.getElementById('field-id').value;
+      if (editedId) { const ev = state.vehicles.find(x => x.id === editedId); if (ev) ev.updatedAt = (typeof nextTs === 'function' ? nextTs(ev.updatedAt) : new Date().toISOString()); }
+      if (typeof pushActivity === 'function') pushActivity(entry.lastEditedBy, entry.lastAction, false);
       saveVehicles();
       closeModal();
       renderAll();
@@ -3520,8 +4568,28 @@
       const v = state.vehicles.find(item => item.id === id);
       if (!v) return;
       openConfirm('Delete Vehicle', 'Remove "' + v.vehicle + '"?', () => {
+        const backupV = JSON.parse(JSON.stringify(v));
+        const who = (typeof getActiveUserName === 'function' && getActiveUserName()) ? getActiveUserName() : 'You';
+        if (typeof recordTombstone === 'function') recordTombstone(id);
         state.vehicles = state.vehicles.filter(item => item.id !== id);
-        saveVehicles(); closeConfirm(); closeModal(); renderAll(); showToast('Deleted');
+        if (typeof pushActivity === 'function') pushActivity(who, 'Deleted ' + v.vehicle, false);
+        saveVehicles(); closeConfirm(); closeModal(); renderAll();
+        if (typeof showUndoToast === 'function') {
+          showUndoToast('Deleted ' + v.vehicle, () => {
+            // Remove tombstone so restored vehicle syncs back cleanly
+            try {
+              const tList = loadTombstones().filter(t => t && t.id !== backupV.id);
+              saveTombstones(tList);
+            } catch (e) {}
+            backupV.updatedAt = (typeof nextTs === 'function' ? nextTs(backupV.updatedAt) : new Date().toISOString());
+            backupV.lastEditedBy = who;
+            backupV.lastAction = 'Restored ' + backupV.vehicle;
+            state.vehicles.unshift(backupV);
+            saveVehicles(); renderAll();
+            if (typeof pushActivity === 'function') pushActivity(who, 'Restored ' + backupV.vehicle, false);
+            showToast('Restored');
+          });
+        } else { showToast('Deleted'); }
       }, 'Delete');
     });
 
@@ -3575,6 +4643,1168 @@
 
     applyTheme();
     renderAll();
+  
+    const SYNC_SCRIPT_SRC = "/**\n * Shared Offline-First Sync Backend (Google Apps Script)\n * Paste into your Google Sheet: Extensions -> Apps Script -> Code.gs\n * Then click Deploy -> New deployment -> Web app:\n *   Execute as: Me\n *   Who has access: Anyone\n * Copy the Web App URL and paste it in the app under Data -> Cloud Sync.\n */\nconst SHEET_NAME = 'SyncData';\n// Optional: set a passcode (e.g. '1234') that matches the PIN in the app, or leave '' for none.\nconst SECRET_PIN = '';\n\nfunction getOrCreateSheet_() {\n  const ss = SpreadsheetApp.getActiveSpreadsheet();\n  let sh = ss.getSheetByName(SHEET_NAME);\n  if (!sh) {\n    sh = ss.insertSheet(SHEET_NAME);\n    sh.appendRow(['ID', 'Date', 'Vehicle', 'VIN', 'Stock#', 'Price', 'Cost', 'Sell', 'Profit', 'UpdatedAt', 'DeletedAt', 'JSON']);\n    sh.setFrozenRows(1);\n  }\n  return sh;\n}\n\nfunction readAll_(sh) {\n  const values = sh.getDataRange().getValues();\n  const map = {};\n  for (let i = 1; i < values.length; i++) {\n    const row = values[i];\n    const id = String(row[0] || '').trim();\n    if (!id) continue;\n    let obj = null;\n    try { obj = row[11] ? JSON.parse(String(row[11])) : null; } catch (e) {}\n    const updatedAt = String(row[9] || '');\n    const deletedAt = String(row[10] || '');\n    map[id] = { id, updatedAt, deletedAt, vehicle: obj };\n  }\n  return map;\n}\n\nfunction writeAll_(sh, map) {\n  const rows = [['ID', 'Date', 'Vehicle', 'VIN', 'Stock#', 'Price', 'Cost', 'Sell', 'Profit', 'UpdatedAt', 'DeletedAt', 'JSON']];\n  const ids = Object.keys(map);\n  for (let i = 0; i < ids.length; i++) {\n    const rec = map[ids[i]];\n    const v = rec.vehicle || {};\n    const vin = String(v.vin || '');\n    const stock = vin.length >= 8 ? vin.slice(-8) : vin;\n    const price = Number(v.price || 0);\n    const cost = Number(v.cost || 0);\n    const sell = Number(v.sell || 0);\n    const profit = sell - price - cost;\n    rows.push([\n      rec.id,\n      v.date || '',\n      v.vehicle || '',\n      vin,\n      stock,\n      price,\n      cost,\n      sell,\n      profit,\n      rec.updatedAt || '',\n      rec.deletedAt || '',\n      rec.deletedAt ? '' : JSON.stringify(v)\n    ]);\n  }\n  sh.clearContents();\n  sh.getRange(1, 1, rows.length, rows[0].length).setValues(rows);\n}\n\nfunction jsonOut_(obj) {\n  return ContentService\n    .createTextOutput(JSON.stringify(obj))\n    .setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doGet() {\n  return jsonOut_({ ok: true, message: 'Vehicle Sync Backend Ready' });\n}\n\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(15000);\n  try {\n    const body = JSON.parse((e && e.postData && e.postData.contents) || '{}');\n    if (SECRET_PIN && String(body.pin || '') !== SECRET_PIN) {\n      return jsonOut_({ ok: false, error: 'Wrong PIN' });\n    }\n    const sh = getOrCreateSheet_();\n    const db = readAll_(sh);\n    let dirty = false;\n\n    const incomingVehicles = Array.isArray(body.vehicles) ? body.vehicles : [];\n    const incomingTombstones = Array.isArray(body.tombstones) ? body.tombstones : [];\n\n    // Merge incoming vehicles (last-write-wins by updatedAt)\n    for (let i = 0; i < incomingVehicles.length; i++) {\n      const v = incomingVehicles[i];\n      if (!v || !v.id) continue;\n      const incUpd = String(v.updatedAt || '');\n      const cur = db[v.id];\n      const curTs = cur ? (cur.deletedAt > cur.updatedAt ? cur.deletedAt : cur.updatedAt) : '';\n      if (!cur || incUpd > curTs) {\n        db[v.id] = { id: v.id, updatedAt: incUpd || new Date().toISOString(), deletedAt: '', vehicle: v };\n        dirty = true;\n      }\n    }\n\n    // Merge incoming deletions (tombstones)\n    for (let i = 0; i < incomingTombstones.length; i++) {\n      const t = incomingTombstones[i];\n      if (!t || !t.id || !t.deletedAt) continue;\n      const cur = db[t.id];\n      const curTs = cur ? (cur.deletedAt > cur.updatedAt ? cur.deletedAt : cur.updatedAt) : '';\n      if (!cur || String(t.deletedAt) > curTs) {\n        db[t.id] = { id: t.id, updatedAt: '', deletedAt: String(t.deletedAt), vehicle: null };\n        dirty = true;\n      }\n    }\n\n    if (dirty) writeAll_(sh, db);\n\n    const outVehicles = [];\n    const outTombstones = [];\n    const ids = Object.keys(db);\n    for (let i = 0; i < ids.length; i++) {\n      const rec = db[ids[i]];\n      if (rec.deletedAt) outTombstones.push({ id: rec.id, deletedAt: rec.deletedAt });\n      else if (rec.vehicle) outVehicles.push(rec.vehicle);\n    }\n\n    return jsonOut_({\n      ok: true,\n      vehicles: outVehicles,\n      tombstones: outTombstones,\n      serverTime: new Date().toISOString()\n    });\n  } catch (err) {\n    return jsonOut_({ ok: false, error: String(err && err.message ? err.message : err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n";
+
+    // === OFFLINE-FIRST SHARED CLOUD SYNC (Google Sheets Apps Script) ===
+    const SYNC_CFG_KEY = STORAGE_KEY + '_sync_cfg';
+    const SYNC_TOMB_KEY = STORAGE_KEY + '_tombstones';
+    const SYNC_PENDING_KEY = STORAGE_KEY + '_sync_pending';
+    const SYNC_LAST_KEY = STORAGE_KEY + '_sync_last';
+
+    let syncInFlight = false;
+    let syncQueued = false;
+    function nextTs(prevIso) {
+      const prevMs = prevIso ? Date.parse(prevIso) : 0;
+      const base = isNaN(prevMs) ? 0 : prevMs;
+      return new Date(Math.max(Date.now(), base + 1)).toISOString();
+    }
+    function loadSyncCfg() {
+      try { return JSON.parse(localStorage.getItem(SYNC_CFG_KEY) || '{}') || {}; } catch (e) { return {}; }
+    }
+    function saveSyncCfg(cfg) {
+      try { localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+    function loadTombstones() {
+      try { const a = JSON.parse(localStorage.getItem(SYNC_TOMB_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function saveTombstones(arr) {
+      try { localStorage.setItem(SYNC_TOMB_KEY, JSON.stringify(arr.slice(-500))); } catch (e) {}
+    }
+    function recordTombstone(id) {
+      const existingV = state.vehicles.find(v => v && v.id === id);
+      const ts = nextTs(existingV ? existingV.updatedAt : '');
+      const list = loadTombstones().filter(t => t && t.id !== id);
+      list.push({ id, deletedAt: ts });
+      saveTombstones(list);
+      markSyncPending(true);
+    }
+    function isSyncPending() {
+      try { return localStorage.getItem(SYNC_PENDING_KEY) === '1'; } catch (e) { return false; }
+    }
+    function markSyncPending(flag) {
+      try { localStorage.setItem(SYNC_PENDING_KEY, flag ? '1' : '0'); } catch (e) {}
+      updateSyncUI();
+    }
+    function getLastSync() {
+      try { return localStorage.getItem(SYNC_LAST_KEY) || ''; } catch (e) { return ''; }
+    }
+    function setLastSync(iso) {
+      try { localStorage.setItem(SYNC_LAST_KEY, iso || ''); } catch (e) {}
+    }
+
+    function updateSyncUI(tempState, msg) {
+      const chip = document.getElementById('sync-status-chip');
+      const sub = document.getElementById('sync-sub-status');
+      const lastEl = document.getElementById('sync-last-line');
+      if (!chip || !sub || !lastEl) return;
+      const cfg = loadSyncCfg();
+      const pending = isSyncPending();
+      const lastIso = getLastSync();
+      if (lastIso) {
+        try {
+          const d = new Date(lastIso);
+          lastEl.textContent = 'Last synced: ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (pending ? ' · Changes waiting to upload' : '');
+        } catch (e) { lastEl.textContent = ''; }
+      } else {
+        lastEl.textContent = cfg.url ? (pending ? 'Changes waiting for internet…' : 'Ready to sync') : 'No Sync URL set yet — data stays on this phone.';
+      }
+      if (!cfg.url) {
+        chip.textContent = 'Local Only';
+        chip.className = 'status-chip pending';
+        sub.textContent = 'Add a Sync URL to share across phones';
+        return;
+      }
+      if (tempState === 'syncing') {
+        chip.textContent = 'Syncing…';
+        chip.className = 'status-chip pending';
+        sub.textContent = 'Uploading & checking for new vehicles…';
+        return;
+      }
+      if (tempState === 'error') {
+        chip.textContent = navigator.onLine ? 'Retry Soon' : 'Offline';
+        chip.className = 'status-chip pending';
+        sub.textContent = msg || 'Saved locally — will upload when online';
+        return;
+      }
+      if (!navigator.onLine) {
+        chip.textContent = pending ? 'Queued' : 'Offline';
+        chip.className = 'status-chip pending';
+        sub.textContent = pending ? 'Saved on phone · uploads when online' : 'Viewing saved offline copy';
+        return;
+      }
+      if (pending) {
+        chip.textContent = 'Uploading…';
+        chip.className = 'status-chip pending';
+        sub.textContent = 'Pending local changes queued';
+        return;
+      }
+      chip.textContent = 'Synced';
+      chip.className = 'status-chip ready';
+      sub.textContent = 'Automatic live sync · every 10s';
+    }
+
+    function mergeVehiclesAndTombstones(remoteVehicles, remoteTombstones) {
+      const localMap = {};
+      const tombMap = {};
+      let changed = false;
+
+      // Combine tombstones
+      [...loadTombstones(), ...(Array.isArray(remoteTombstones) ? remoteTombstones : [])].forEach(t => {
+        if (!t || !t.id || !t.deletedAt) return;
+        if (!tombMap[t.id] || String(t.deletedAt) > String(tombMap[t.id])) {
+          tombMap[t.id] = String(t.deletedAt);
+        }
+      });
+
+      // Index local vehicles (never include metadata records)
+      state.vehicles.forEach(v => {
+        if (!v || !v.id || isMetaRecord(v)) return;
+        if (!v.updatedAt) v.updatedAt = '2026-01-01T00:00:00.000Z';
+        localMap[v.id] = v;
+      });
+
+      // Separate metadata records (team users & activity notifications) from vehicles
+      const remoteMetaUsers = [];
+      let remoteActivity = null;
+      (Array.isArray(remoteVehicles) ? remoteVehicles : []).forEach(rv => {
+        if (!rv || !rv.id) return;
+        const rid = String(rv.id);
+        if (rv._meta === 'user' || rid.startsWith('__USER__')) {
+          remoteMetaUsers.push(rv);
+          return;
+        }
+        if (rv._meta === 'activity' || rid === '__ACTIVITY__') {
+          remoteActivity = rv;
+          return;
+        }
+        if (isMetaRecord(rv)) return;
+        const rvClean = sanitizeVehicle(rv);
+        rvClean.updatedAt = String(rv.updatedAt || '2026-01-01T00:00:00.000Z');
+        const td = tombMap[rvClean.id] || '';
+        if (td && td >= rvClean.updatedAt) return; // deleted newer than remote edit
+        const lv = localMap[rvClean.id];
+        if (!lv || rvClean.updatedAt > String(lv.updatedAt || '')) {
+          const myName = (typeof getActiveUserName === 'function') ? getActiveUserName() : '';
+          if (rvClean.lastEditedBy && rvClean.lastEditedBy !== myName && typeof pushActivity === 'function') {
+            pushActivity(rvClean.lastEditedBy, rvClean.lastAction || ('Updated ' + rvClean.vehicle), true, true, rvClean.updatedAt);
+            showToast('🔔 ' + rvClean.lastEditedBy + ': ' + (rvClean.lastAction || rvClean.vehicle));
+          }
+          localMap[rvClean.id] = rvClean;
+          changed = true;
+        }
+      });
+
+      // Merge synced team users (respecting tombstones & last-write-wins)
+      if (typeof loadPinUsers === 'function' && typeof savePinUsers === 'function' && typeof userMetaId === 'function') {
+        const localUsers = loadPinUsers();
+        const uMap = {};
+        let usersChanged = false;
+        localUsers.forEach(u => {
+          if (!u || !u.name) return;
+          const uid = userMetaId(u.name);
+          const upd = String(u.updatedAt || '2026-01-01T00:00:00.000Z');
+          const td = tombMap[uid] || '';
+          if (td && td >= upd) { usersChanged = true; return; }
+          uMap[uid] = { name: u.name, pin: u.pin || '', updatedAt: upd };
+        });
+        remoteMetaUsers.forEach(ru => {
+          if (!ru || !ru.name) return;
+          const uid = userMetaId(ru.name);
+          const upd = String(ru.updatedAt || '2026-01-01T00:00:00.000Z');
+          const td = tombMap[uid] || '';
+          if (td && td >= upd) return;
+          const lu = uMap[uid];
+          if (!lu || upd > String(lu.updatedAt || '')) {
+            uMap[uid] = { name: String(ru.name), pin: String(ru.pin || ''), updatedAt: upd };
+            usersChanged = true;
+          }
+        });
+        if (usersChanged) {
+          savePinUsers(Object.values(uMap));
+          if (typeof renderPinUsersUI === 'function') renderPinUsersUI();
+          changed = true;
+        }
+      }
+
+      // Merge synced activity notifications (union newest-first, respecting Clear timestamp)
+      if (remoteActivity && Array.isArray(remoteActivity.items) && typeof loadActivityLog === 'function' && typeof saveActivityLog === 'function') {
+        const localCleared = (typeof getActivityClearedAt === 'function') ? getActivityClearedAt() : '';
+        const remoteCleared = String(remoteActivity.clearedAt || '');
+        const maxCleared = remoteCleared > localCleared ? remoteCleared : localCleared;
+        if (maxCleared > localCleared && typeof setActivityClearedAt === 'function') setActivityClearedAt(maxCleared);
+        const localLog = loadActivityLog();
+        const seen = {};
+        const combined = [];
+        const addItem = (it) => {
+          if (!it || !it.text || !it.ts) return;
+          if (maxCleared && String(it.ts) <= maxCleared) return;
+          const k = String(it.ts) + '|' + String(it.who || '') + '|' + String(it.text || '');
+          if (seen[k]) return;
+          seen[k] = true;
+          combined.push({ who: String(it.who || 'Device'), text: String(it.text), ts: String(it.ts), remote: !!it.remote });
+        };
+        localLog.forEach(addItem);
+        remoteActivity.items.forEach(addItem);
+        const trimmed = (typeof dedupeActivityList === 'function')
+          ? dedupeActivityList(combined)
+          : combined.sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 30);
+        const prevSig = localLog.slice(0, 30).map(i => i.ts + '|' + i.text).join(';');
+        const nextSig = trimmed.map(i => i.ts + '|' + i.text).join(';');
+        if (prevSig !== nextSig) {
+          saveActivityLog(trimmed);
+          if (typeof renderActivityLog === 'function') renderActivityLog();
+          changed = true;
+        }
+      }
+
+      // Remove vehicles with newer tombstone
+      const merged = [];
+      Object.keys(localMap).forEach(id => {
+        const v = localMap[id];
+        const td = tombMap[id] || '';
+        if (td && td >= String(v.updatedAt || '')) {
+          changed = true;
+          return;
+        }
+        merged.push(v);
+      });
+
+      const mergedTombs = Object.keys(tombMap).map(id => ({ id, deletedAt: tombMap[id] }));
+      saveTombstones(mergedTombs);
+      if (changed) {
+        state.vehicles = merged;
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.vehicles)); } catch (e) {}
+        renderAll();
+      }
+      return changed;
+    }
+
+    let syncTimer = null;
+    function scheduleSync(delayMs = 200) {
+      const cfg = loadSyncCfg();
+      if (!cfg.url) return;
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => { syncNow(true); }, delayMs);
+    }
+
+    async function syncNow(silent = false) {
+      const cfg = loadSyncCfg();
+      if (!cfg.url) return;
+      // Never drop a local edit/delete that happened while a background sync was running!
+      if (syncInFlight) { syncQueued = true; return; }
+      if (!navigator.onLine) {
+        updateSyncUI();
+        if (!silent) showToast('Offline — saved locally, will upload when online');
+        return;
+      }
+      syncInFlight = true;
+      syncQueued = false;
+      const hadPendingAtStart = isSyncPending();
+      if (!silent || hadPendingAtStart) updateSyncUI('syncing');
+      try {
+        const snapshotVehicles = state.vehicles
+          .filter(v => v && v.id && !v._meta && !String(v.id).startsWith('__'))
+          .map(v => ({ ...v, updatedAt: v.updatedAt || '2026-01-01T00:00:00.000Z' }));
+        // Include team users & activity log as metadata records so Safari, Home Screen PWA, and all phones stay in sync
+        if (typeof loadPinUsers === 'function' && typeof userMetaId === 'function') {
+          loadPinUsers().forEach(u => {
+            if (!u || !u.name) return;
+            snapshotVehicles.push({
+              id: userMetaId(u.name),
+              _meta: 'user',
+              name: u.name,
+              pin: u.pin || '',
+              vehicle: '[Team User] ' + u.name,
+              updatedAt: u.updatedAt || '2026-01-01T00:00:00.000Z'
+            });
+          });
+        }
+        if (typeof loadActivityLog === 'function') {
+          const actItems = loadActivityLog().slice(0, 30);
+          const clearedAt = (typeof getActivityClearedAt === 'function') ? getActivityClearedAt() : '';
+          const newestTs = actItems[0] ? String(actItems[0].ts || '') : '';
+          const actUpd = (newestTs > clearedAt ? newestTs : clearedAt) || '2026-01-01T00:00:00.000Z';
+          if (actItems.length || clearedAt) {
+            snapshotVehicles.push({
+              id: '__ACTIVITY__',
+              _meta: 'activity',
+              vehicle: '[Activity Log]',
+              items: actItems,
+              clearedAt: clearedAt,
+              updatedAt: actUpd
+            });
+          }
+        }
+        const snapshotTombs = loadTombstones();
+        const payload = {
+          action: 'sync',
+          pin: cfg.pin || '',
+          vehicles: snapshotVehicles,
+          tombstones: snapshotTombs
+        };
+        const resp = await fetch(cfg.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const data = await resp.json();
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || 'Sync failed');
+        }
+        const changed = mergeVehiclesAndTombstones(data.vehicles, data.tombstones);
+        // Only clear pending flag if no NEW local change was queued during the upload
+        if (!syncQueued) markSyncPending(false);
+        setLastSync(data.serverTime || new Date().toISOString());
+        updateSyncUI();
+        if (!silent || changed) {
+          showToast(changed ? 'Synced latest updates' : 'Up to date');
+        }
+      } catch (e) {
+        updateSyncUI('error', String(e && e.message ? e.message : 'Will retry when online'));
+        if (!silent) showToast('Sync error — saved locally, will retry');
+      } finally {
+        syncInFlight = false;
+        if (syncQueued) {
+          syncQueued = false;
+          scheduleSync(150);
+        }
+      }
+    }
+
+    function initSyncUI() {
+      const cfg = loadSyncCfg();
+      const urlEl = document.getElementById('sync-url-input');
+      const pinEl = document.getElementById('sync-pin-input');
+      if (urlEl) urlEl.value = cfg.url || '';
+      if (pinEl) pinEl.value = cfg.pin || '';
+      updateSyncUI();
+      if (cfg.url && navigator.onLine) scheduleSync(900);
+    }
+
+    document.getElementById('btn-sync-save').addEventListener('click', () => {
+      const url = document.getElementById('sync-url-input').value.trim();
+      const pin = document.getElementById('sync-pin-input').value.trim();
+      if (!url) {
+        saveSyncCfg({});
+        markSyncPending(false);
+        updateSyncUI();
+        showToast('Cloud Sync disabled (Local Only)');
+        return;
+      }
+      if (!/^https:\/\/script\.google\.com\//i.test(url)) {
+        showToast('Paste your Google Apps Script Web App URL');
+        return;
+      }
+      saveSyncCfg({ url, pin });
+      markSyncPending(true);
+      syncNow(false);
+    });
+    document.getElementById('btn-sync-toggle-cfg').addEventListener('click', () => {
+      const d = document.getElementById('sync-cfg-drawer'); d.classList.toggle('hidden'); d.style.display = d.classList.contains('hidden') ? 'none' : 'flex';
+    });
+    document.getElementById('btn-sync-now').addEventListener('click', () => syncNow(false));
+    document.getElementById('btn-sync-copy-script').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(SYNC_SCRIPT_SRC);
+        showToast('Setup script copied — paste in Apps Script');
+      } catch (e) {
+        showToast('Open google-apps-script.js inside your zip');
+      }
+    });
+
+    // Auto-upload queued changes the instant internet returns or app reopens!
+    window.addEventListener('online', () => {
+      updateSyncUI();
+      const cfg = loadSyncCfg();
+      if (cfg.url) syncNow(false);
+    });
+    window.addEventListener('offline', () => updateSyncUI());
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && navigator.onLine && loadSyncCfg().url) scheduleSync(150);
+    });
+    window.addEventListener('focus', () => {
+      if (navigator.onLine && loadSyncCfg().url) scheduleSync(150);
+    });
+    setInterval(() => {
+      if (!document.hidden && navigator.onLine && loadSyncCfg().url) syncNow(true);
+    }, 10000);
+    initSyncUI();
+
+  
+    // === DAYS IN STOCK, CHECKLIST & EXCEL (.XLSX / .XLS) SUPPORT ===
+    function parseIsoDay(iso) {
+      const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return null;
+      return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    }
+    function getDaysInStock(v) {
+      const start = parseIsoDay(v.date);
+      if (start === null) return null;
+      const isSold = v.sell > 0;
+      let end;
+      if (isSold && v.soldDate) {
+        end = parseIsoDay(v.soldDate);
+        if (end === null) return null;
+      } else if (!isSold) {
+        const now = new Date();
+        end = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      } else {
+        return null;
+      }
+      return Math.max(0, Math.round((end - start) / 86400000));
+    }
+    function buildDaysBadge(v) {
+      const d = getDaysInStock(v);
+      if (d === null) return '';
+      if (v.sell > 0) return `<span class="days-badge sold tabular">${d}d</span>`;
+      const cls = d < 30 ? 'fresh' : (d < 60 ? 'warn' : 'old');
+      return `<span class="days-badge ${cls} tabular">${d}d</span>`;
+    }
+    function buildTitlePill(v) {
+      return v.chkTitle ? '<span class="title-pill" title="Title in hand">T</span>' : '';
+    }
+    function getTotalsDate(v) {
+      return (v.sell > 0 && v.soldDate) ? v.soldDate : v.date;
+    }
+    function syncChecklistPillUI() {
+      ['title', 'inspection', 'detail', 'listed'].forEach(k => {
+        const cb = document.getElementById('chk-' + k);
+        const wrap = document.getElementById('chk-wrap-' + k);
+        if (cb && wrap) wrap.classList.toggle('on', !!cb.checked);
+      });
+    }
+    function getPartnerShare(v) {
+      const profit = getProfit(v);
+      const pct = Math.min(100, Math.max(0, Number(v.partnerSplit) || 0));
+      return pct > 0 ? profit * (1 - pct / 100) : profit;
+    }
+
+    const XLSX_CDN = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+    let xlsxLoadPromise = null;
+    function loadSheetJS() {
+      if (window.XLSX && window.XLSX.utils) return Promise.resolve(window.XLSX);
+      if (xlsxLoadPromise) return xlsxLoadPromise;
+      xlsxLoadPromise = new Promise((resolve, reject) => {
+        const s = document.createElement('script');
+        s.src = XLSX_CDN;
+        s.async = true;
+        s.crossOrigin = 'anonymous';
+        s.onload = () => (window.XLSX && window.XLSX.utils) ? resolve(window.XLSX) : reject(new Error('XLSX missing'));
+        s.onerror = () => { xlsxLoadPromise = null; reject(new Error('Offline')); };
+        document.head.appendChild(s);
+      });
+      return xlsxLoadPromise;
+    }
+
+    function buildExportRows() {
+      const header = [
+        'Date', 'Sold Date', 'Days in Stock', 'Status', 'Vehicle', 'Stock#', 'Full VIN', 'Bought From',
+        'Price', 'Cost', 'Sell', 'Profit', 'Partner Split %', 'Your Share',
+        'Title', 'Expenses'
+      ];
+      const rows = [header];
+      state.vehicles.forEach(v => {
+        const isSold = v.sell > 0;
+        const profit = getProfit(v);
+        const d = getDaysInStock(v);
+        const expText = (v.costs || []).map(c =>
+          [c.label || 'Cost', '$' + parseMoney(c.amount).toFixed(2), c.paymentMethod || '', c.checkNumber ? '#' + c.checkNumber : ''].filter(Boolean).join(' ')
+        ).join('; ');
+        rows.push([
+          v.date || '',
+          v.soldDate || '',
+          d !== null ? d : '',
+          isSold ? 'Sold' : 'In Stock',
+          v.vehicle || '',
+          getStockNumber(v.vin),
+          v.vin || '',
+          v.boughtFrom || '',
+          Number(v.price || 0),
+          Number(v.cost || 0),
+          Number(v.sell || 0),
+          Number(profit.toFixed(2)),
+          Number(v.partnerSplit || 0),
+          Number(getPartnerShare(v).toFixed(2)),
+          v.chkTitle ? 'Yes' : 'No',
+          expText
+        ]);
+      });
+      return rows;
+    }
+
+    function downloadFallbackXLS(rows, baseName) {
+      const escXml = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      const xmlRows = rows.map(r => '<Row>' + r.map(c => {
+        const t = typeof c === 'number' ? 'Number' : 'String';
+        return `<Cell><Data ss:Type="${t}">${escXml(c)}</Data></Cell>`;
+      }).join('') + '</Row>').join('');
+      const xml = '<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Inventory"><Table>' + xmlRows + '</Table></Worksheet></Workbook>';
+      const blob = new Blob([xml], { type: 'application/vnd.ms-excel' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = baseName + '.xls';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    let _pendingExport = null;
+    function openExportSheet(blob, fileName, mime) {
+      _pendingExport = { blob, fileName, mime };
+      const sheet = document.getElementById('export-action-sheet');
+      const fnEl = document.getElementById('export-sheet-filename');
+      if (fnEl) fnEl.textContent = fileName;
+      if (sheet) sheet.classList.remove('hidden');
+    }
+    function closeExportSheet() {
+      const sheet = document.getElementById('export-action-sheet');
+      if (sheet) sheet.classList.add('hidden');
+    }
+    function triggerBlobDownload(blob, fileName) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+    }
+    (function(){
+      const sheet = document.getElementById('export-action-sheet');
+      const btnShare = document.getElementById('btn-export-share');
+      const btnDown = document.getElementById('btn-export-download');
+      const btnCancel = document.getElementById('btn-export-cancel');
+      if (btnCancel) btnCancel.addEventListener('click', closeExportSheet);
+      if (sheet) sheet.addEventListener('click', e => { if (e.target === sheet) closeExportSheet(); });
+      if (btnDown) btnDown.addEventListener('click', () => {
+        if (!_pendingExport) return;
+        triggerBlobDownload(_pendingExport.blob, _pendingExport.fileName);
+        closeExportSheet();
+        showToast('Downloaded ' + _pendingExport.fileName);
+      });
+      if (btnShare) btnShare.addEventListener('click', async () => {
+        if (!_pendingExport) return;
+        const { blob, fileName, mime } = _pendingExport;
+        try {
+          const file = new File([blob], fileName, { type: mime });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: fileName });
+            closeExportSheet();
+            return;
+          }
+          if (navigator.share) {
+            await navigator.share({ title: fileName, text: 'Inventory spreadsheet: ' + fileName });
+            closeExportSheet();
+            return;
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+        triggerBlobDownload(blob, fileName);
+        closeExportSheet();
+        showToast('Saved ' + fileName + ' (share not supported here)');
+      });
+    })();
+
+    async function exportExcel() {
+      const rows = buildExportRows();
+      const baseName = STORAGE_KEY.replace(/_vehicles_v1$/, '').replace(/_/g, '-') + '-inventory';
+      try {
+        const X = await loadSheetJS();
+        const ws = X.utils.aoa_to_sheet(rows);
+        const wb = X.utils.book_new();
+        X.utils.book_append_sheet(wb, ws, 'Inventory');
+        const out = X.write(wb, { bookType: 'xlsx', type: 'array' });
+        const mime = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+        const blob = new Blob([out], { type: mime });
+        openExportSheet(blob, baseName + '.xlsx', mime);
+      } catch (e) {
+        const xmlRows = rows.map(r => '<Row>' + r.map(c => {
+          const isNum = typeof c === 'number' && !isNaN(c);
+          const s = String(c == null ? '' : c).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+          return `<Cell><Data ss:Type="${isNum ? 'Number' : 'String'}">${s}</Data></Cell>`;
+        }).join('') + '</Row>').join('');
+        const xml = `<?xml version="1.0"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Worksheet ss:Name="Inventory"><Table>${xmlRows}</Table></Worksheet></Workbook>`;
+        const mime = 'application/vnd.ms-excel';
+        const blob = new Blob([xml], { type: mime });
+        openExportSheet(blob, baseName + '.xls', mime);
+      }
+    }
+
+    document.getElementById('btn-export-xlsx').addEventListener('click', exportExcel);
+    document.getElementById('field-split-pct').addEventListener('input', updateModalProfitPreview);
+    ['title', 'inspection', 'detail', 'listed'].forEach(k => {
+      const cb = document.getElementById('chk-' + k);
+      if (cb) cb.addEventListener('change', syncChecklistPillUI);
+    });
+    // Support importing .xlsx / .xls files alongside .csv
+    const origImportInput = document.getElementById('csv-import-input');
+    const newImportInput = origImportInput.cloneNode(true);
+    origImportInput.parentNode.replaceChild(newImportInput, origImportInput);
+    newImportInput.addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const nm = String(file.name || '').toLowerCase();
+      if (nm.endsWith('.xlsx') || nm.endsWith('.xls')) {
+        try {
+          const X = await loadSheetJS();
+          const buf = await file.arrayBuffer();
+          const wb = X.read(buf, { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const rows = X.utils.sheet_to_json(ws, { defval: '' });
+          if (!rows.length) { showToast('No rows found in Excel file'); return; }
+          const imported = rows.map((r, i) => {
+            const g = (...keys) => { for (const k of keys) { if (r[k] !== undefined && r[k] !== '') return r[k]; } return ''; };
+            const name = String(g('Vehicle', 'vehicle', 'Car')).trim();
+            if (!name) return null;
+            return sanitizeVehicle({
+              id: 'imp-' + Date.now() + '-' + i,
+              date: String(g('Date', 'date')).trim(),
+              soldDate: String(g('Sold Date', 'soldDate')).trim(),
+              vehicle: name,
+              vin: String(g('Full VIN', 'VIN', 'vin')).trim().toUpperCase(),
+              price: g('Price', 'price'),
+              cost: g('Cost', 'cost'),
+              sell: g('Sell', 'sell'),
+              partnerSplit: g('Partner Split %', 'partnerSplit'),
+              buyerName: String(g('Buyer Name', 'buyerName')).trim(),
+              buyerPhone: String(g('Buyer Phone', 'buyerPhone')).trim(),
+              chkTitle: /^y(es)?|true|1$/i.test(String(g('Title', 'chkTitle'))),
+              chkInspection: /^y(es)?|true|1$/i.test(String(g('Inspection', 'chkInspection'))),
+              chkDetail: /^y(es)?|true|1$/i.test(String(g('Detail', 'chkDetail'))),
+              chkListed: /^y(es)?|true|1$/i.test(String(g('Listed', 'chkListed'))),
+              updatedAt: new Date().toISOString()
+            });
+          }).filter(Boolean);
+          if (!imported.length) { showToast('No matching vehicle rows'); return; }
+          state.vehicles = imported;
+          saveVehicles();
+          switchTab('inventory');
+          renderAll();
+          showToast('Imported ' + imported.length + ' from Excel');
+        } catch (err) {
+          showToast('Could not read Excel — try CSV or connect online once');
+        }
+        return;
+      }
+      handleImportCSV(file);
+    });
+
+  
+    // === EXPENSE PRESETS, NHTSA RECALLS, UNDO TOAST, PIN USERS & ACTIVITY NOTIFICATIONS ===
+    const PIN_USERS_KEY = STORAGE_KEY + '_pin_users';
+    const ACTIVE_USER_KEY = STORAGE_KEY + '_active_user';
+    const ACTIVITY_KEY = STORAGE_KEY + '_activity_log';
+
+    // 1. Undo Toast helper
+    let undoCallback = null;
+    function showUndoToast(msg, onUndo) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      undoCallback = onUndo;
+      el.classList.add('has-undo');
+      el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="toast-undo-btn" id="btn-toast-undo">Undo</button>`;
+      el.style.opacity = '1';
+      if (toastTimer) clearTimeout(toastTimer);
+      const btn = document.getElementById('btn-toast-undo');
+      if (btn) btn.onclick = () => {
+        if (toastTimer) clearTimeout(toastTimer);
+        el.style.opacity = '0';
+        el.classList.remove('has-undo');
+        const cb = undoCallback; undoCallback = null;
+        if (cb) cb();
+      };
+      toastTimer = setTimeout(() => {
+        el.style.opacity = '0';
+        el.classList.remove('has-undo');
+        undoCallback = null;
+      }, 6000);
+    }
+
+    // Wrap plain showToast to clear any undo button state
+    const _origShowToast = showToast;
+    showToast = function(msg) {
+      const el = document.getElementById('toast');
+      if (el) el.classList.remove('has-undo');
+      undoCallback = null;
+      _origShowToast(msg);
+    };
+
+    // 2. Expense presets (fancy dropdown)
+    document.getElementById('expense-preset-select').addEventListener('change', e => {
+      const sel = e.target;
+      const label = sel.value;
+      if (!label) return;
+      sel.value = '';
+      modalCosts.push({ id: 'c-' + Date.now() + '-' + Math.floor(Math.random() * 1000), category: label, customDesc: '', label, amount: 0, paymentMethod: '', checkNumber: '' });
+      expandedCostIdx = modalCosts.length - 1;
+      renderModalCosts();
+      setTimeout(() => {
+        const amt = document.querySelector(`[data-cost-idx="${expandedCostIdx}"][data-cost-field="amount"]`);
+        if (amt) { amt.focus(); amt.select && amt.select(); }
+      }, 40);
+    });
+
+
+
+    // Official manufacturer owner / recall / special-coverage portals
+    const OEM_PORTALS = {
+      ford: 'https://www.ford.com/support/recalls/',
+      lincoln: 'https://www.lincoln.com/support/recalls/',
+      toyota: 'https://www.toyota.com/recall',
+      lexus: 'https://www.lexus.com/recall',
+      honda: 'https://owners.honda.com/service-maintenance/recalls',
+      acura: 'https://owners.acura.com/service-maintenance/recalls',
+      kia: 'https://owners.kia.com/us/en/recalls.html',
+      hyundai: 'https://autoservice.hyundaiusa.com/campaignhome',
+      genesis: 'https://autoservice.genesis.com/campaignhome',
+      chevrolet: 'https://experience.gm.com/ownercenter/recalls',
+      chevy: 'https://experience.gm.com/ownercenter/recalls',
+      gmc: 'https://experience.gm.com/ownercenter/recalls',
+      buick: 'https://experience.gm.com/ownercenter/recalls',
+      cadillac: 'https://experience.gm.com/ownercenter/recalls',
+      bmw: 'https://www.bmwusa.com/safety-and-emission-recalls.html',
+      mini: 'https://www.miniusa.com/owners/tools-support/recall.html',
+      mercedes: 'https://www.mbusa.com/en/recall',
+      'mercedes-benz': 'https://www.mbusa.com/en/recall',
+      audi: 'https://web.audiusa.com/recall/',
+      volkswagen: 'https://www.vw.com/en/recalls.html',
+      vw: 'https://www.vw.com/en/recalls.html',
+      nissan: 'https://www.nissanusa.com/recalls-vin.html',
+      infiniti: 'https://www.infinitiusa.com/recalls-vin.html',
+      subaru: 'https://www.subaru.com/recalls.html',
+      mazda: 'https://www.mazdausa.com/owners/recalls',
+      dodge: 'https://www.mopar.com/en-us/my-vehicle/recalls/search.html',
+      jeep: 'https://www.mopar.com/en-us/my-vehicle/recalls/search.html',
+      chrysler: 'https://www.mopar.com/en-us/my-vehicle/recalls/search.html',
+      ram: 'https://www.mopar.com/en-us/my-vehicle/recalls/search.html',
+      tesla: 'https://www.tesla.com/vin-recall-search',
+      volvo: 'https://www.volvocars.com/us/l/recall-information/',
+      porsche: 'https://recall.porsche.com/',
+      'land rover': 'https://www.landroverusa.com/ownership/recalls.html',
+      jaguar: 'https://www.jaguarusa.com/owners/vin-recall.html',
+      mitsubishi: 'https://www.mitsubishicars.com/owners/recalls'
+    };
+    (function(){
+      const btn = document.getElementById('btn-oem-warranty');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const vin = (document.getElementById('field-vin').value || '').trim().toUpperCase();
+        const mkRaw = (document.getElementById('field-make').value || '').trim().toLowerCase();
+        const matchedKey = Object.keys(OEM_PORTALS).find(k => mkRaw === k || mkRaw.startsWith(k + ' '));
+        const url = matchedKey
+          ? OEM_PORTALS[matchedKey]
+          : (vin.length === 17 ? `https://www.nhtsa.gov/recalls?vin=${encodeURIComponent(vin)}` : 'https://www.nhtsa.gov/recalls');
+        if (vin && typeof copyText === 'function') {
+          copyText(vin, 'VIN copied — paste it on manufacturer page');
+        } else {
+          showToast('Opening manufacturer portal');
+        }
+        window.open(url, '_blank', 'noopener');
+      });
+    })();
+
+    // Extended Warranty quick estimator (typical 3yr/36k bumper & 5yr/60k powertrain)
+    (function(){
+      const btn = document.getElementById('btn-check-warranty');
+      if (!btn) return;
+      btn.addEventListener('click', () => {
+        const yr = parseInt((document.getElementById('field-year').value || '').trim(), 10);
+        const sub = document.getElementById('modal-warranty-sub');
+        if (!yr || yr < 1980 || yr > 2035) { showToast('Enter vehicle year first'); return; }
+        const curYr = new Date().getFullYear();
+        const age = curYr - yr;
+        const b2bEnd = yr + 3;
+        const ptEnd = yr + 5;
+        let msg = '';
+        if (age <= 3) msg = `Est. Factory ~${b2bEnd} (B2B) / ${ptEnd} (Powertrain)`;
+        else if (age <= 5) msg = `B2B likely ended · Est. Powertrain ~${ptEnd} (check miles)`;
+        else msg = `Likely out of factory term — confirm via OEM/provider`;
+        if (sub) sub.textContent = msg;
+        showToast('Estimate updated (verify with OEM/provider)');
+      });
+    })();
+
+    // 3. Free NHTSA Recall Check
+    function renderRecallResult(summaryObj) {
+      const resEl = document.getElementById('modal-recall-result');
+      const subEl = document.getElementById('modal-recall-sub');
+      if (!resEl || !subEl) return;
+      if (!summaryObj || summaryObj.checked === false) {
+        resEl.classList.add('hidden');
+        subEl.textContent = 'Free NHTSA check';
+        return;
+      }
+      const cnt = Number(summaryObj.count || 0);
+      subEl.textContent = summaryObj.checkedAt ? 'Checked ' + new Date(summaryObj.checkedAt).toLocaleDateString() : 'Checked';
+      resEl.classList.remove('hidden');
+      if (cnt === 0) {
+        resEl.innerHTML = '<span style="color:var(--green);font-weight:700;">✓ 0 open recalls found</span>';
+        return;
+      }
+      const items = Array.isArray(summaryObj.items) ? summaryObj.items.slice(0, 4) : [];
+      resEl.innerHTML = `<span style="color:var(--amber);font-weight:700;">⚠ ${cnt} open recall${cnt === 1 ? '' : 's'} found</span>` +
+        items.map(it => `<div class="recall-item"><p class="recall-comp">${escapeHtml(it.component || 'Recall')}</p><p style="margin:0;color:var(--text-secondary);">${escapeHtml((it.summary || '').slice(0, 180))}${(it.summary || '').length > 180 ? '…' : ''}</p></div>`).join('');
+    }
+
+    document.getElementById('btn-check-recalls').addEventListener('click', async () => {
+      let y = (document.getElementById('field-year').value || '').trim();
+      let mk = (document.getElementById('field-make').value || '').trim();
+      let md = (document.getElementById('field-model').value || '').trim();
+      const vin = (document.getElementById('field-vin').value || '').trim().toUpperCase();
+      const subEl = document.getElementById('modal-recall-sub');
+      subEl.textContent = 'Checking NHTSA…';
+      if (!navigator.onLine) {
+        subEl.textContent = 'Offline — connect to check recalls';
+        showToast('Offline — turn on Wi-Fi or cellular');
+        return;
+      }
+      try {
+        // If we have a 17-digit VIN, resolve exact official Year/Make/Model first
+        if (vin.length === 17) {
+          try {
+            const vr = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/${encodeURIComponent(vin)}?format=json`);
+            if (vr.ok) {
+              const vd = await vr.json();
+              const row = vd && vd.Results && vd.Results[0];
+              if (row && row.ModelYear && row.Make && row.Model) {
+                y = String(row.ModelYear).trim();
+                mk = String(row.Make).trim();
+                md = String(row.Model).trim();
+              }
+            }
+          } catch (_) {}
+        }
+        const mdShort = md.split(/\s+/)[0];
+        if (!y || !mk || !mdShort) { showToast('Enter Year, Make & Model first'); subEl.textContent = 'Free NHTSA check'; return; }
+        let url = `https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(mk)}&model=${encodeURIComponent(md)}&modelYear=${encodeURIComponent(y)}`;
+        let r = await fetch(url);
+        if (!r.ok && md !== mdShort) {
+          url = `https://api.nhtsa.gov/recalls/recallsByVehicle?make=${encodeURIComponent(mk)}&model=${encodeURIComponent(mdShort)}&modelYear=${encodeURIComponent(y)}`;
+          r = await fetch(url);
+        }
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const data = await r.json();
+        const results = Array.isArray(data.results) ? data.results : [];
+        const obj = {
+          checked: true,
+          count: results.length,
+          checkedAt: new Date().toISOString(),
+          items: results.slice(0, 4).map(x => ({ component: x.Component || '', summary: x.Summary || '' }))
+        };
+        const vid = document.getElementById('field-id').value;
+        const v = state.vehicles.find(x => x.id === vid);
+        if (v) {
+          v.recallInfo = obj;
+          v.updatedAt = (typeof nextTs === 'function' ? nextTs(v.updatedAt) : new Date().toISOString());
+          saveVehicles();
+        }
+        renderRecallResult(obj);
+      } catch (e) {
+        const nhtsaUrl = vin.length === 17
+          ? `https://www.nhtsa.gov/recalls?vin=${encodeURIComponent(vin)}`
+          : 'https://www.nhtsa.gov/recalls';
+        subEl.innerHTML = 'Blocked on this network · <a href="' + nhtsaUrl + '" target="_blank" rel="noopener" style="color:var(--accent);font-weight:600;text-decoration:none;">Open NHTSA.gov</a>';
+        showToast('Could not reach NHTSA (' + (e && e.message ? e.message : 'network') + ')');
+      }
+    });
+
+    // 4. PIN Users + Active Sign-In + Activity Notifications
+    function loadPinUsers() {
+      try { const a = JSON.parse(localStorage.getItem(PIN_USERS_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function savePinUsers(arr) {
+      try { localStorage.setItem(PIN_USERS_KEY, JSON.stringify(arr)); } catch (e) {}
+    }
+    function getActiveUserName() {
+      try { return localStorage.getItem(ACTIVE_USER_KEY) || ''; } catch (e) { return ''; }
+    }
+    function setActiveUserName(name) {
+      try { localStorage.setItem(ACTIVE_USER_KEY, name || ''); } catch (e) {}
+      renderPinUsersUI();
+    }
+    function loadActivityLog() {
+      try { const a = JSON.parse(localStorage.getItem(ACTIVITY_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+    }
+    function saveActivityLog(arr) {
+      try { localStorage.setItem(ACTIVITY_KEY, JSON.stringify(arr.slice(0, 30))); } catch (e) {}
+    }
+    function userMetaId(name) {
+      return '__USER__' + String(name || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '_');
+    }
+    function getActivityClearedAt() {
+      try { return localStorage.getItem(ACTIVITY_KEY + '_cleared') || ''; } catch (e) { return ''; }
+    }
+    function setActivityClearedAt(ts) {
+      try { localStorage.setItem(ACTIVITY_KEY + '_cleared', ts || ''); } catch (e) {}
+    }
+    function dedupeActivityList(arr) {
+      const sorted = (Array.isArray(arr) ? arr : [])
+        .filter(it => it && it.text && it.ts)
+        .slice()
+        .sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+      const out = [];
+      for (let i = 0; i < sorted.length; i++) {
+        const it = sorted[i];
+        const tMs = Date.parse(it.ts) || 0;
+        const keyWho = String(it.who || '').trim().toLowerCase();
+        const keyTxt = String(it.text || '').trim().toLowerCase();
+        const dup = out.find(ex => {
+          if (String(ex.who || '').trim().toLowerCase() !== keyWho) return false;
+          if (String(ex.text || '').trim().toLowerCase() !== keyTxt) return false;
+          const exMs = Date.parse(ex.ts) || 0;
+          return Math.abs(exMs - tMs) <= 120000;
+        });
+        if (!dup) out.push(it);
+      }
+      return out.slice(0, 30);
+    }
+    function pushActivity(who, text, isRemote, skipSync, customTs) {
+      const log = (typeof dedupeActivityList === 'function') ? dedupeActivityList(loadActivityLog()) : loadActivityLog();
+      const activeName = (typeof getActiveUserName === 'function') ? getActiveUserName() : '';
+      const displayWho = (!isRemote && who === 'You' && activeName) ? activeName : (who || activeName || 'Device');
+      const entryTs = customTs ? String(customTs) : new Date().toISOString();
+      const merged = dedupeActivityList([{ who: displayWho, text, ts: entryTs, remote: !!isRemote }, ...log]);
+      saveActivityLog(merged);
+      renderActivityLog();
+      if (isRemote) {
+        const dot = document.getElementById('data-tab-dot');
+        if (dot && state.tab !== 'data') dot.classList.remove('hidden');
+      } else if (!skipSync && typeof scheduleSync === 'function') {
+        markSyncPending(true);
+        scheduleSync(200);
+      }
+    }
+    function renderActivityLog() {
+      const el = document.getElementById('activity-log-list');
+      if (!el) return;
+      const log = loadActivityLog();
+      if (!log.length) {
+        el.innerHTML = '<p style="margin:0;padding:12px;font-size:13px;color:var(--text-tertiary);text-align:center;">No recent changes yet.</p>';
+        return;
+      }
+      const activeNm = (typeof getActiveUserName === 'function') ? getActiveUserName() : '';
+      const usersForLog = (typeof loadPinUsers === 'function') ? loadPinUsers() : [];
+      const fallbackNm = activeNm || (usersForLog.length === 1 ? usersForLog[0].name : '');
+      el.innerHTML = log.slice(0, 15).map(item => {
+        let tm = '';
+        try { tm = new Date(item.ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) {}
+        const whoLabel = (item.who === 'You' && fallbackNm) ? fallbackNm : (item.who || fallbackNm || 'Device');
+        return `<div class="act-item"><div style="min-width:0;flex:1;"><strong style="color:${item.remote ? 'var(--accent)' : 'var(--text)'};">${escapeHtml(whoLabel)}</strong> · ${escapeHtml(item.text)}</div><span style="font-size:11.5px;color:var(--text-tertiary);flex-shrink:0;" class="tabular">${escapeHtml(tm)}</span></div>`;
+      }).join('');
+    }
+    function renderPinUsersUI() {
+      const list = document.getElementById('pin-users-list');
+      const sub = document.getElementById('pin-active-user-sub');
+      const lockBtn = document.getElementById('btn-lock-now');
+      if (!list || !sub || !lockBtn) return;
+      const users = loadPinUsers();
+      let active = getActiveUserName();
+      if (!active && users.length === 1) {
+        active = users[0].name;
+        try { localStorage.setItem(ACTIVE_USER_KEY, active); } catch (e) {}
+      }
+      const hasAnyPin = users.some(u => u.pin && /^\d{4}$/.test(u.pin));
+      if (!users.length) {
+        sub.textContent = active ? 'Signed in as ' + active : 'Add names to get shareable links';
+        lockBtn.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+      sub.textContent = active ? 'Signed in as ' + active : (users.length + ' team user' + (users.length === 1 ? '' : 's'));
+      lockBtn.classList.toggle('hidden', !hasAnyPin);
+      const baseUrl = location.origin + location.pathname;
+      list.innerHTML = users.map((u, i) => {
+        const shareUrl = baseUrl + '?user=' + encodeURIComponent(u.name);
+        const pinTag = u.pin ? ' · PIN set' : '';
+        return `
+        <div class="pin-user-row" style="gap:8px;">
+          <button type="button" class="link-btn tap" data-select-user="${escapeHtml(u.name)}" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left;color:var(--text);font-size:14px;padding:0;" title="Tap to sign in as ${escapeHtml(u.name)}"><strong>${escapeHtml(u.name)}</strong><span style="color:var(--text-tertiary);font-size:11.5px;">${pinTag}</span> ${u.name === active ? '<span style="color:var(--green);font-size:11.5px;">●</span>' : ''}</button>
+          <span style="display:inline-flex;gap:10px;flex-shrink:0;">
+            <button type="button" class="link-btn tap" data-copy-user-link="${escapeHtml(shareUrl)}" style="color:var(--accent);font-size:12.5px;font-weight:700;">Copy Link</button>
+            <button type="button" class="link-btn tap" data-del-pin="${i}" style="color:var(--red);font-size:12.5px;font-weight:600;">Remove</button>
+          </span>
+        </div>`;
+      }).join('');
+      list.querySelectorAll('[data-select-user]').forEach(b => {
+        b.addEventListener('click', () => {
+          setActiveUserName(b.dataset.selectUser);
+          showToast('Signed in as ' + b.dataset.selectUser);
+        });
+      });
+      list.querySelectorAll('[data-copy-user-link]').forEach(b => {
+        b.addEventListener('click', () => copyText(b.dataset.copyUserLink, 'Personal link copied!'));
+      });
+      list.querySelectorAll('[data-del-pin]').forEach(b => {
+        b.addEventListener('click', () => {
+          const idx = parseInt(b.dataset.delPin, 10);
+          const u = loadPinUsers();
+          const removed = u.splice(idx, 1)[0];
+          savePinUsers(u);
+          if (removed && removed.name) {
+            const tombs = loadTombstones();
+            const uid = userMetaId(removed.name);
+            const dt = (typeof nextTs === 'function') ? nextTs() : new Date().toISOString();
+            const ex = tombs.find(t => t && t.id === uid);
+            if (ex) ex.deletedAt = dt; else tombs.push({ id: uid, deletedAt: dt });
+            saveTombstones(tombs);
+            if (getActiveUserName() === removed.name) setActiveUserName(u[0] ? u[0].name : '');
+          }
+          renderPinUsersUI();
+          if (typeof scheduleSync === 'function') { markSyncPending(true); scheduleSync(150); }
+          showToast('Removed team user');
+        });
+      });
+    }
+
+    document.getElementById('btn-add-pin-user').addEventListener('click', () => {
+      const name = document.getElementById('pin-new-name').value.trim();
+      const pin = document.getElementById('pin-new-code').value.trim();
+      if (!name) { showToast('Enter a name'); return; }
+      if (pin && !/^\d{4}$/.test(pin)) { showToast('PIN must be 4 digits (or leave blank)'); return; }
+      const users = loadPinUsers().filter(u => u.name.toLowerCase() !== name.toLowerCase());
+      const tsNow = (typeof nextTs === 'function') ? nextTs() : new Date().toISOString();
+      users.push({ name, pin: pin || '', updatedAt: tsNow });
+      savePinUsers(users);
+      // Clear any previous deletion tombstone if re-adding the same name
+      if (typeof loadTombstones === 'function' && typeof saveTombstones === 'function') {
+        const uid = userMetaId(name);
+        const tombs = loadTombstones().filter(t => t && t.id !== uid);
+        saveTombstones(tombs);
+      }
+      if (typeof scheduleSync === 'function') { markSyncPending(true); scheduleSync(150); }
+      if (!getActiveUserName()) setActiveUserName(name);
+      document.getElementById('pin-new-name').value = '';
+      document.getElementById('pin-new-code').value = '';
+      renderPinUsersUI();
+      const shareUrl = location.origin + location.pathname + '?user=' + encodeURIComponent(name);
+      const linkEl = document.getElementById('pin-last-link');
+      if (linkEl) {
+        linkEl.textContent = 'Share link for ' + name + ': ' + shareUrl;
+        linkEl.classList.remove('hidden');
+      }
+      copyText(shareUrl, 'Added ' + name + ' — link copied!');
+    });
+    document.getElementById('btn-clear-activity').addEventListener('click', () => {
+      setActivityClearedAt((typeof nextTs === 'function') ? nextTs() : new Date().toISOString());
+      saveActivityLog([]); renderActivityLog();
+      if (typeof scheduleSync === 'function') { markSyncPending(true); scheduleSync(150); }
+      showToast('Activity cleared');
+    });
+
+    // PIN Keypad Logic
+    let pinBuffer = '';
+    function updatePinDots(isErr) {
+      document.querySelectorAll('#pin-dots .pin-dot').forEach((d, i) => {
+        d.classList.toggle('filled', !isErr && i < pinBuffer.length);
+        d.classList.toggle('err', !!isErr);
+      });
+    }
+    function openPinLock() {
+      const users = loadPinUsers().filter(u => u.pin && /^\d{4}$/.test(u.pin));
+      if (!users.length) return;
+      pinBuffer = '';
+      updatePinDots(false);
+      document.getElementById('pin-lock-msg').textContent = 'Sign in to track who updates vehicles';
+      document.getElementById('pin-lock-overlay').classList.remove('hidden');
+    }
+    document.getElementById('btn-lock-now').addEventListener('click', openPinLock);
+    document.querySelectorAll('[data-pdigit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (pinBuffer.length >= 4) return;
+        pinBuffer += btn.dataset.pdigit;
+        updatePinDots(false);
+        if (pinBuffer.length === 4) {
+          const users = loadPinUsers().filter(u => u.pin && /^\d{4}$/.test(u.pin));
+          const hit = users.find(u => u.pin === pinBuffer);
+          if (hit) {
+            setActiveUserName(hit.name);
+            document.getElementById('pin-lock-overlay').classList.add('hidden');
+            showToast('Signed in as ' + hit.name);
+          } else {
+            updatePinDots(true);
+            document.getElementById('pin-lock-msg').textContent = 'Wrong PIN — try again';
+            if (navigator.vibrate) try { navigator.vibrate([40, 30, 40]); } catch (e) {}
+            setTimeout(() => { pinBuffer = ''; updatePinDots(false); }, 420);
+          }
+        }
+      });
+    });
+    document.getElementById('pin-key-del').addEventListener('click', () => {
+      pinBuffer = pinBuffer.slice(0, -1);
+      updatePinDots(false);
+    });
+
+    // Clear unread activity dot when opening Data tab
+    document.querySelectorAll('.tab-btn[data-tab="data"]').forEach(b => {
+      b.addEventListener('click', () => {
+        const dot = document.getElementById('data-tab-dot');
+        if (dot) dot.classList.add('hidden');
+      });
+    });
+
+    // Auto-identify person when opened via personal share link (?user=Name)
+    try {
+      const params = new URLSearchParams(location.search);
+      const urlUser = (params.get('user') || '').trim();
+      if (urlUser) {
+        setActiveUserName(urlUser);
+        showToast('Signed in as ' + urlUser);
+      }
+    } catch (e) {}
+    renderPinUsersUI();
+    renderActivityLog();
+    if (loadPinUsers().some(u => u.pin && /^\d{4}$/.test(u.pin))) openPinLock();
+
+  
+    // Hide / Show KPI Ticker toggle (saved in localStorage)
+    (function(){
+      const KEY = 'shiftx_hide_ticker_v1';
+      const btn = document.getElementById('btn-toggle-ticker');
+      const bar = document.getElementById('header-ticker');
+      const eyeOpen = document.getElementById('icon-eye-open');
+      const eyeOff = document.getElementById('icon-eye-off');
+      if (!btn || !bar) return;
+      window.applyTickerVisibility = () => {
+        let hidden = false;
+        try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
+        bar.classList.toggle('hidden', !!hidden);
+        if (eyeOpen) eyeOpen.classList.toggle('hidden', !!hidden);
+        if (eyeOff) eyeOff.classList.toggle('hidden', !hidden);
+      };
+      btn.classList.toggle('hidden', state.tab !== 'totals');
+      window.applyTickerVisibility();
+      btn.addEventListener('click', () => {
+        let hidden = false;
+        try { hidden = localStorage.getItem(KEY) === '1'; } catch (e) {}
+        hidden = !hidden;
+        try { localStorage.setItem(KEY, hidden ? '1' : '0'); } catch (e) {}
+        window.applyTickerVisibility();
+      });
+    })();
+
   </script>
+
+  <div id="export-action-sheet" class="exp-sheet-bg hidden" role="dialog" aria-modal="true" aria-label="Export Excel options">
+    <div class="exp-sheet-box">
+      <div class="exp-sheet-card">
+        <div class="exp-sheet-head">
+          <p style="font-size:13px;font-weight:700;color:var(--text);">Export Excel Ready</p>
+          <p id="export-sheet-filename" style="font-size:12px;color:var(--text-secondary);margin-top:2px;"></p>
+        </div>
+        <button id="btn-export-share" type="button" class="exp-sheet-btn tap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+          <span>Share / Save to Files</span>
+        </button>
+        <button id="btn-export-download" type="button" class="exp-sheet-btn tap">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>Download to Device</span>
+        </button>
+      </div>
+      <button id="btn-export-cancel" type="button" class="exp-sheet-cancel tap">Cancel</button>
+    </div>
+  </div>
+
 </body>
 </html>
